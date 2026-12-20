@@ -6,6 +6,8 @@ Built for Nigerian smallholders first, as part of an application to the SUSTAGRI
 
 **Try it:** https://verdaya.bamidelekay.workers.dev (works best on a phone; on Android, open it in Chrome and choose *Install app*).
 
+**Project page:** https://kaybams.github.io/Verdaya/
+
 <p>
   <img src="docs/screenshots/1-welcome.png" width="180" alt="Welcome screen">
   <img src="docs/screenshots/2-home.png" width="180" alt="Home with weather and savings">
