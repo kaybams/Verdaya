@@ -238,7 +238,7 @@ export function Scan() {
           <DrawerHeader>
             <DrawerTitle>Photo AI is not set up yet</DrawerTitle>
             <DrawerDescription>
-              Photo diagnosis uses Claude's vision model. Add a key or a FarmLens server in Settings, or keep going without it.
+              Photo diagnosis needs the FarmLens server or an AI key in Settings. You can keep going with the symptom check.
             </DrawerDescription>
           </DrawerHeader>
           <DrawerPanel>

@@ -1,5 +1,6 @@
-// FarmLens Worker: serves the app (static assets in dist/) and the AI endpoint /api/diagnose,
-// keeping the Anthropic key on the server (secret ANTHROPIC_API_KEY).
+// FarmLens Worker: serves the app (static assets in dist/) and the AI endpoint /api/diagnose.
+// AI engine: Claude when the secret ANTHROPIC_API_KEY is set; otherwise the free Cloudflare
+// Workers AI vision model (binding AI, 10,000 free Neurons a day, roughly 100 scans).
 //
 // What it enforces so the key cannot be abused:
 //  - only POST from the app itself, or from ALLOWED_ORIGINS (comma separated)
@@ -11,6 +12,7 @@
 const MODEL = "claude-sonnet-5-5";
 const MAX_TOKENS = 1200;
 const MAX_IMAGE_B64 = 1_500_000;
+const FREE_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
 
 export default {
   async fetch(req, env) {
@@ -51,7 +53,7 @@ export default {
       const { success } = await env.LIMITER.limit({ key: ip });
       if (!success) return json({ error: "too many scans, wait a minute" }, 429);
     }
-    if (!env.ANTHROPIC_API_KEY) return json({ error: "server key not set" }, 503);
+    if (!env.ANTHROPIC_API_KEY && !env.AI) return json({ error: "no AI engine configured" }, 503);
     // per-IP daily limit
     if (env.SCANS) {
       const key = `${new Date().toISOString().slice(0, 10)}:${ip}`;
@@ -59,6 +61,21 @@ export default {
       const limit = Number(env.DAILY_LIMIT || 30);
       if (n >= limit) return json({ error: "daily scan limit reached" }, 429);
       await env.SCANS.put(key, String(n + 1), { expirationTtl: 172800 });
+    }
+
+    if (!env.ANTHROPIC_API_KEY) {
+      // Free engine: same prompt and photo, answer wrapped in the Claude response shape the app reads.
+      const text = msgs[0].content.filter((c) => c.type === "text").map((c) => c.text).join("\n");
+      const content = [{ type: "text", text: (body.system ? body.system + "\n\n" : "") + text + "\n\nReply with the JSON object only." }];
+      if (images[0]) content.push({ type: "image_url", image_url: { url: `data:${images[0].source.media_type || "image/jpeg"};base64,${images[0].source.data}` } });
+      try {
+        const out = await env.AI.run(FREE_MODEL, { messages: [{ role: "user", content }], max_tokens: MAX_TOKENS, temperature: 0.2 });
+        const answer = typeof out?.response === "string" ? out.response : JSON.stringify(out?.response ?? "");
+        return json({ engine: "workers-ai", content: [{ type: "text", text: answer }] });
+      } catch (e) {
+        const msg = String(e?.message || e);
+        return json({ error: /limit|quota|429|neuron/i.test(msg) ? "daily scan limit reached" : "ai error" }, /limit|quota|429|neuron/i.test(msg) ? 429 : 502);
+      }
     }
 
     const upstream = await fetch("https://api.anthropic.com/v1/messages", {
