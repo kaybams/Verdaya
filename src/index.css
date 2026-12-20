@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* FarmLens theme on top of coss ui tokens (dark field green + lime). Mirrors the
+   "coss ui · FarmLens" variables in the Figma file. */
+:root {
+  --radius: 0.75rem;
+  --background: #0b1510;
+  --foreground: #f1f5ec;
+  --card: #142219;
+  --card-foreground: #f1f5ec;
+  --popover: #1a2b20;
+  --popover-foreground: #f1f5ec;
+  --primary: #d4f25c;
+  --primary-foreground: #0b1510;
+  --secondary: #22362a;
+  --secondary-foreground: #f1f5ec;
+  --muted: #1e3025;
+  --muted-foreground: #9dae9f;
+  --accent: #2e4a36;
+  --accent-foreground: #f1f5ec;
+  --destructive: #f0614f;
+  --destructive-foreground: #ff8a7a;
+  --border: #2a3d30;
+  --input: #2a3d30;
+  --ring: #d4f25c;
+  --success: #5bd38a;
+  --success-foreground: #7ee0a4;
+  --warning: #f5b83d;
+  --warning-foreground: #f8c766;
+  --info: #6fb6ff;
+  --info-foreground: #94c9ff;
+  --soil: #8a5a36;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-soil: var(--soil);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-background text-foreground font-sans antialiased; overscroll-behavior-y: none; }
+}
+
+.pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.scrim-b { background: linear-gradient(180deg, rgb(11 21 16 / 0) 25%, rgb(11 21 16 / .9) 72%, #0b1510 100%); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
