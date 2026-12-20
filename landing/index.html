@@ -226,6 +226,50 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:700px){h2 br{display:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* Pastel sections: each band gets its own tint drawn from the brand lime, leaf green and soil */
+:root{--bg:#fbfaf3;--bg2:#fbfaf3;--fg:#13201a;--muted:#4f5f53;--card:#ffffff;--card2:#ffffff;--line:rgba(19,32,26,.13);--accent:#3f6b0f}
+body{background:var(--bg);color:var(--fg)}
+.eyebrow,.stat .num,.step .n,.arch .k,.hero h1 em,.float.f2 b,.timeline .when{color:var(--accent)}
+.guard .ic{background:rgba(63,107,15,.1);color:var(--accent)}
+nav.top{background:rgba(251,250,243,.88);border-bottom:1px solid var(--line)}
+.btn-ghost{background:rgba(255,255,255,.55)}
+.btn-ghost:hover{border-color:var(--accent)}
+.hero{background:#ebf5c6}
+.hero::before{background:radial-gradient(700px 420px at 80% 35%,rgba(255,255,255,.55),transparent 65%)}
+.chip{background:rgba(255,255,255,.6)}
+.chip b{color:var(--fg)}
+.float.f2{background:#fff;color:var(--fg);border-color:var(--line)}
+.ticker{background:#0b1510;border:0}
+.ticker span{color:#c4cfc5}
+.ticker span b{color:#d4f25c}
+#problem{background:#fcf6e6}
+.stat{background:#fff}
+.stat small a{color:var(--muted)}
+.callout{background:rgba(255,255,255,.5)}
+.callout b{color:var(--fg)}
+#demo{background:#dcf0e2}
+.video{border:0;box-shadow:0 30px 60px -30px rgba(19,32,26,.45)}
+.video .poster h3{color:#f1f5ec}
+.video .poster p{color:#cfd9cf}
+#how{background:#f6ecdc}
+.step .shot{background:linear-gradient(180deg,#e9dcc4,#dccaa8)}
+.arch{background:#fff}
+#screens{background:#e6f1d5}
+#safety{background:#fbe8de}
+.guard{background:#fff}
+#research{background:#eef6f2}
+#references{background:#f8f6ee}
+.final{background:#d4f25c;color:var(--lime-ink)}
+.final::before{background:radial-gradient(600px 300px at 50% 0%,rgba(255,255,255,.35),transparent 70%)}
+.final h2 em{color:#2f5310}
+.final .lead{color:#33401a}
+.final .btn-lime{background:#0b1510;color:#d4f25c;box-shadow:0 18px 40px -14px rgba(11,21,16,.6)}
+.final .btn-lime:hover{background:#1a2b20}
+.final .btn-ghost{border-color:rgba(11,21,16,.35);color:var(--lime-ink);background:transparent}
+footer{background:#0b1510;color:#9dae9f;border-top:0}
+footer .brand{color:#f1f5ec}
+footer a:hover{color:#f1f5ec}
 </style>
 </head>
 <body>
@@ -307,7 +351,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
   </div>
 </section>
 
-<section id="demo" style="padding-top:0">
+<section id="demo">
   <div class="wrap">
     <span class="eyebrow reveal">See it in two minutes</span>
     <h2 class="reveal">From sick leaf to a costed plan.</h2>
@@ -322,7 +366,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
   </div>
 </section>
 
-<section id="how" style="background:var(--bg2);border-block:1px solid var(--line)">
+<section id="how">
   <div class="wrap">
     <span class="eyebrow reveal">How it works</span>
     <h2 class="reveal">Three taps from a photo<br>to a measured result.</h2>
@@ -367,7 +411,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
   </div>
 </section>
 
-<section id="safety" style="padding-top:40px">
+<section id="safety">
   <div class="wrap">
     <span class="eyebrow reveal">Built to be trusted</span>
     <h2 class="reveal">An honest AI that says<br>when it is not sure.</h2>
@@ -455,7 +499,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
   </div>
 </section>
 
-<section id="references" class="paper" style="padding-top:0;border-top:1px solid var(--paper-line)">
+<section id="references" class="paper" style="padding-top:0">
   <div class="wrap" style="padding-top:90px">
     <span class="eyebrow reveal">References</span>
     <h2 class="reveal" style="font-size:clamp(28px,3.6vw,42px)">Sources behind the numbers</h2>
