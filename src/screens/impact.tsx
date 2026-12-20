@@ -116,7 +116,7 @@ export function Log() {
   const [armed, setArmed] = useState(false);
   const copyCsv = async () => {
     const csv =
-      "date,crop,problem,hectares,calendar_cost_ngn,farmlens_cost_ngn,saved_ngn,ai_avoided_kg,spray_days_avoided,chemical_used\n" +
+      "date,crop,problem,hectares,calendar_cost_ngn,verdaya_cost_ngn,saved_ngn,ai_avoided_kg,spray_days_avoided,chemical_used\n" +
       log
         .map((x) => [x.date, x.crop, `"${x.name.replace(/"/g, '""')}"`, x.ha, Math.round(x.conv), Math.round(x.ipm), Math.round(x.saved), x.ai.toFixed(3), x.days, x.chem].join(","))
         .join("\n");
