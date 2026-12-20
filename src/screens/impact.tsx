@@ -204,7 +204,7 @@ export function Settings() {
         </Field>
         <Field>
           <FieldLabel>Field size (hectares)</FieldLabel>
-          <Input size="lg" type="number" inputMode="decimal" min={0.05} step={0.05} value={String(s.ha)} onChange={(e) => set({ ha: Math.max(0.05, Number(e.target.value) || 1) })} />
+          <Input size="lg" type="number" inputMode="decimal" min={0.01} step={0.05} defaultValue={s.ha > 0 ? String(s.ha) : ""} onChange={(e) => { const v = Number(e.target.value); if (v > 0) set({ ha: Math.round(v * 100) / 100 }); }} />
         </Field>
         <div>
           <p className="mb-2 font-medium text-sm">Explain results in</p>

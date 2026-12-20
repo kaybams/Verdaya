@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ToastProvider } from "@/components/ui/toast";
 import type { Route } from "@/components/shell";
 import { DiagProvider } from "@/lib/diag-context";
@@ -7,7 +7,7 @@ import { Diagnosis, Plan } from "@/screens/diagnosis";
 import { Fields } from "@/screens/fields";
 import { Home } from "@/screens/home";
 import { Impact, Log, Settings } from "@/screens/impact";
-import { Setup, Welcome } from "@/screens/onboarding";
+import { Setup, Splash, Welcome } from "@/screens/onboarding";
 import { Scan, Symptoms } from "@/screens/scan";
 
 const ROUTES: Route[] = ["welcome", "setup", "home", "scan", "symptoms", "diagnosis", "plan", "fields", "impact", "log", "settings"];
@@ -31,8 +31,11 @@ function useRoute(): Route {
 
 export default function App() {
   const [s] = useSettings();
+  const [booting, setBooting] = useState(true);
+  const done = useCallback(() => setBooting(false), []);
   let r = useRoute();
-  if (!s.onboarded && r !== "setup" && r !== "symptoms") r = "welcome";
+  if (!s.onboarded && r !== "setup") r = "welcome";
+  if (booting) return <Splash onDone={done} />;
   const view = {
     welcome: <Welcome />,
     setup: <Setup />,

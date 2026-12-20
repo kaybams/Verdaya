@@ -1,4 +1,4 @@
-import { ChevronDown, ImageUp, KeyRound, ListChecks, RotateCcw, Sparkles, X, Zap, ZapOff } from "lucide-react";
+import { ChevronDown, ImageUp, KeyRound, ListChecks, RotateCcw, X, Zap, ZapOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Toggle } from "@/components/ui/toggle";
 import { go, Pill, Screen, TopBar } from "@/components/shell";
-import { DiagnoseError, diagnosePhoto, hasAI, matchSymptoms, SAMPLE, toJpegBase64 } from "@/lib/ai";
+import { DiagnoseError, diagnosePhoto, hasAI, matchSymptoms, toJpegBase64 } from "@/lib/ai";
 import { useDiag } from "@/lib/diag-context";
 import { CROPS, KB, type CropId } from "@/lib/kb";
 import { useSettings } from "@/lib/store";
@@ -127,7 +127,7 @@ export function Scan() {
     setErr("");
     try {
       const { b64, url } = await toJpegBase64(shot);
-      const d = await diagnosePhoto(b64, url, s.crop, notes, s);
+      const d = await diagnosePhoto(b64, url, s.crop || "other", notes, s);
       setDiag(d);
       go("diagnosis");
     } catch (e) {
@@ -164,7 +164,7 @@ export function Scan() {
             onClick={() => setCropOpen(true)}
             className="flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 font-semibold text-primary-foreground"
           >
-            {CROPS[s.crop]} <ChevronDown className="size-4" />
+            {s.crop ? CROPS[s.crop] : "Pick crop"} <ChevronDown className="size-4" />
           </button>
           <Button aria-label="Flash" size="icon-xl" variant="secondary" className="rounded-full bg-background/80 backdrop-blur" onClick={toggleTorch} disabled={!!shot}>
             {torch ? <Zap /> : <ZapOff />}
@@ -203,7 +203,6 @@ export function Scan() {
             <div className="flex justify-center gap-6 font-medium text-sm">
               <span className="flex min-h-11 items-center text-primary">Photo</span>
               <button type="button" className="min-h-11 text-muted-foreground" onClick={() => go("symptoms")}>Symptoms</button>
-              <button type="button" className="min-h-11 text-muted-foreground" onClick={() => { setDiag(SAMPLE); go("diagnosis"); }}>Sample</button>
             </div>
             {err && <p className="text-center text-destructive-foreground text-sm">{err}</p>}
             <div className="flex items-center justify-between px-6 pb-6">
@@ -231,7 +230,7 @@ export function Scan() {
         </div>
       )}
 
-      <CropDrawer open={cropOpen} onOpenChange={setCropOpen} value={s.crop} onPick={(c) => set({ crop: c })} />
+      <CropDrawer open={cropOpen} onOpenChange={setCropOpen} value={s.crop || "other"} onPick={(c) => set({ crop: c })} />
 
       <Drawer open={needKey} onOpenChange={setNeedKey}>
         <DrawerPopup>
@@ -245,7 +244,6 @@ export function Scan() {
             <div className="flex flex-col gap-2 pb-6">
               <Button size="xl" className="h-12 rounded-full" onClick={() => go("settings")}><KeyRound /> Add AI key</Button>
               <Button size="xl" variant="secondary" className="h-12 rounded-full" onClick={() => go("symptoms")}><ListChecks /> Offline symptom check</Button>
-              <Button size="xl" variant="ghost" className="h-12 rounded-full" onClick={() => { setDiag({ ...SAMPLE, photo: shotUrl || SAMPLE.photo }); go("diagnosis"); }}><Sparkles /> See a sample result</Button>
             </div>
           </DrawerPanel>
         </DrawerPopup>
@@ -257,7 +255,7 @@ export function Scan() {
 export function Symptoms() {
   const [s, set] = useSettings();
   const { setDiag } = useDiag();
-  const crop = s.crop === "other" ? "maize" : s.crop;
+  const crop = !s.crop || s.crop === "other" ? "maize" : s.crop;
   const [checked, setChecked] = useState<string[]>([]);
   const syms = [...new Set(KB.filter((k) => k.crop === crop).flatMap((k) => k.sym))];
   const matches = matchSymptoms(crop, checked);
