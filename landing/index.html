@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdaya · AI crop doctor with low-chemical plans for smallholders</title>
+<meta name="claude:search" content="Landing page for Verdaya, a crop health app that diagnoses plant pests and diseases from a leaf photo and suggests low-chemical treatment plans. Visitors read the problem, see app screenshots, how it works, research evidence and references, and open the live app. Dark green and lime design with phone mockups, like a startup product site.">
+<meta name="description" content="Verdaya names a crop pest or disease from one leaf photo, then gives the cheapest, least-chemical plan, timed to local weather. Built for Nigerian smallholders.">
+<meta property="og:title" content="Verdaya · Snap a leaf. Save the crop.">
+<meta property="og:description" content="AI crop diagnosis and low-chemical IPM plans that show the naira a farmer saves.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1510">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1510;--bg2:#0f1c15;--card:#142219;--card2:#1a2b20;--line:#2a3d30;
+  --fg:#f1f5ec;--muted:#9dae9f;--lime:#d4f25c;--lime-ink:#0b1510;--green:#5bd38a;--soil:#8a5a36;
+  --paper:#f4f7ea;--paper2:#e9efd8;--ink:#13201a;--ink-muted:#4f5f53;--paper-line:#d5dec2;
+  --r:20px;--max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html,body{overflow-x:clip}
+body{font-family:"Geist",ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55;-webkit-font-smoothing:antialiased;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"Geist Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 22%,transparent)}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.08;font-weight:650}
+h2{font-size:clamp(32px,4.6vw,54px);margin:14px 0 18px}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.25}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:640px}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s,background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{background:#e0f87e}
+.btn-ghost{border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--lime)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,21,16,.78);border-bottom:1px solid rgba(42,61,48,.6)}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.brand img{width:32px;height:32px}
+nav.top .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+nav.top .links a{text-decoration:none;color:var(--muted)}
+nav.top .links a:hover{color:var(--fg)}
+nav.top .btn{height:40px;padding:0 18px;font-size:14.5px}
+@media(max-width:860px){nav.top .links{display:none}nav.top .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 78% 30%,rgba(212,242,92,.13),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(91,211,138,.08),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,88px);margin:22px 0 22px;font-weight:700;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .note{margin-top:18px;font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.chip{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(20,34,25,.6)}
+.chip b{color:var(--fg);font-weight:600}
+
+.phone{position:relative;width:min(300px,72vw);aspect-ratio:9/16;border-radius:42px;padding:10px;background:linear-gradient(160deg,#2b3f31,#0d1812);box-shadow:0 40px 90px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:33px}
+.hero-visual{position:relative;display:flex;justify-content:center;padding:20px 0 30px}
+.hero-visual .phone.back{position:absolute;transform:translate(-46%,40px) rotate(-8deg) scale(.86);opacity:.55;filter:saturate(.8)}
+.hero-visual .phone.front{transform:translateX(10%) rotate(3deg)}
+.float{position:absolute;background:var(--lime);color:var(--lime-ink);border-radius:18px;padding:14px 18px;box-shadow:0 20px 50px -10px rgba(0,0,0,.55);font-size:13.5px;line-height:1.3}
+.float b{display:block;font-size:26px;letter-spacing:-.03em}
+.float.f1{right:-6px;top:34%;transform:rotate(4deg)}
+.float.f2{left:2%;bottom:12%;background:var(--card2);color:var(--fg);border:1px solid var(--line);transform:rotate(-4deg)}
+.float.f2 b{font-size:16px;color:var(--lime)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-visual{margin-top:10px}.float.f1{right:4%}}
+
+/* stats strip */
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.ticker .row{display:flex;gap:56px;width:max-content;animation:scroll 48s linear infinite}
+.ticker span{font-size:15px;color:var(--muted);white-space:nowrap}
+.ticker span b{color:var(--lime);font-weight:600;margin-right:6px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .row{animation:none}}
+
+/* problem */
+.grid-stats{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:54px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px;min-height:200px}
+.stat .num{font-size:clamp(40px,5vw,62px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--lime)}
+.stat p{color:var(--fg);font-size:16px}
+.stat small{margin-top:auto;color:var(--muted);font-size:13px}
+.stat small a{color:var(--muted)}
+.s-a{grid-column:span 5}.s-b{grid-column:span 4}.s-c{grid-column:span 3}.s-d{grid-column:span 4}.s-e{grid-column:span 4}.s-f{grid-column:span 4}
+.stat.hl{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.stat.hl .num{color:var(--lime-ink)}.stat.hl p{color:var(--lime-ink)}.stat.hl small,.stat.hl small a{color:#3d4a1c}
+@media(max-width:900px){.grid-stats>*{grid-column:span 12!important}}
+.callout{margin-top:28px;padding:26px 28px;border-radius:var(--r);border:1px dashed var(--line);color:var(--muted);font-size:17px}
+.callout b{color:var(--fg)}
+
+/* video */
+.video{margin-top:46px;position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#07100b}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .poster{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,16,11,.92) 0%,rgba(7,16,11,.55) 55%,rgba(7,16,11,.25)),url(img/field.webp) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,52px);gap:16px}
+.video .play{width:84px;height:84px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);box-shadow:0 0 0 12px rgba(212,242,92,.18)}
+.video .play svg{width:30px;height:30px;margin-left:4px}
+.video .poster h3{font-size:clamp(22px,3vw,34px);max-width:560px}
+.video .poster p{color:var(--muted);max-width:520px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.step .shot{height:320px;background:linear-gradient(180deg,#1b2d21,#0f1a14);display:flex;justify-content:center;padding-top:28px;overflow:hidden}
+.step .shot .phone{width:220px;border-radius:32px;padding:8px}
+.step .shot .phone img{border-radius:25px}
+.step .body{padding:26px}
+.step .n{font-family:"Geist Mono",monospace;font-size:13px;color:var(--lime);margin-bottom:10px}
+.step p{color:var(--muted);margin-top:8px;font-size:15.5px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+
+.arch{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.arch div{padding:24px;border-right:1px solid var(--line)}
+.arch div:last-child{border-right:0}
+.arch .k{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+.arch h4{font-size:17px;margin:8px 0 6px;font-weight:600}
+.arch p{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.arch{grid-template-columns:1fr 1fr}.arch div:nth-child(2){border-right:0}.arch div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.arch{grid-template-columns:1fr}.arch div{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* gallery */
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:54px 24px 24px;margin:0 auto;max-width:calc(var(--max) + 48px);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.gallery figure{flex:0 0 auto;scroll-snap-align:start}
+.gallery .phone{width:250px}
+.gallery figcaption{margin-top:16px;font-size:15px;font-weight:600}
+.gallery figcaption span{display:block;color:var(--muted);font-weight:400;font-size:14px;max-width:250px}
+.sample-note{color:var(--muted);font-size:13.5px;margin-top:8px}
+
+/* safeguards */
+.guards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}
+.guard{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:linear-gradient(180deg,var(--card),var(--bg))}
+.guard .ic{width:44px;height:44px;border-radius:12px;background:rgba(212,242,92,.12);color:var(--lime);display:grid;place-items:center;margin-bottom:18px}
+.guard .ic svg{width:22px;height:22px}
+.guard ul{list-style:none;margin-top:16px;display:grid;gap:11px}
+.guard li{display:flex;gap:10px;color:var(--muted);font-size:15px}
+.guard li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1510' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+@media(max-width:900px){.guards{grid-template-columns:1fr}}
+
+/* paper sections */
+.paper{background:var(--paper);color:var(--ink)}
+.paper .eyebrow{color:#4f7a12}
+.paper .lead{color:var(--ink-muted)}
+.paper a{color:#2f5d0e}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:50px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.pcard{background:#fff;border:1px solid var(--paper-line);border-radius:var(--r);padding:30px}
+.pcard h3{margin-bottom:12px}
+.pcard p{color:var(--ink-muted);font-size:15.5px}
+.pcard p+p{margin-top:12px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+table.cmp th,table.cmp td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--paper-line);vertical-align:top}
+table.cmp th{font-family:"Geist Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);font-weight:500}
+table.cmp td:first-child{font-weight:600;white-space:nowrap}
+table.cmp tr.us td{background:#eef7c9}
+table.cmp tr.us td:first-child{border-radius:10px 0 0 10px}
+table.cmp tr.us td:last-child{border-radius:0 10px 10px 0}
+.tbl-scroll{overflow-x:auto}
+.bar{margin-top:18px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-muted);margin-bottom:6px}
+.bar .lbl b{color:var(--ink)}
+.bar .track{height:12px;border-radius:99px;background:var(--paper2);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:#9cc23a}
+.bar .fill.low{background:var(--soil)}
+
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.status .pcard ul{list-style:none;display:grid;gap:9px;margin-top:14px}
+.status .pcard li{font-size:15px;color:var(--ink-muted);padding-left:16px;position:relative}
+.status .pcard li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag{display:inline-block;font-family:"Geist Mono",monospace;font-size:12px;padding:4px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.tag.b{background:#d4f25c;color:#0b1510}.tag.d{background:#d9e7ff;color:#183a6b}.tag.p{background:#efe3d6;color:#5d3a1e}
+@media(max-width:900px){.status{grid-template-columns:1fr}}
+
+.pilot{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pilot .pcard .num{font-size:40px;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+@media(max-width:900px){.pilot{grid-template-columns:1fr 1fr}}
+
+ol.refs{margin-top:44px;columns:2;column-gap:48px;list-style:none;counter-reset:r}
+ol.refs li{break-inside:avoid;counter-increment:r;padding:14px 0 14px 42px;position:relative;border-top:1px solid var(--paper-line);font-size:14.5px;color:var(--ink-muted)}
+ol.refs li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:"Geist Mono",monospace;font-size:12.5px;color:#4f7a12}
+ol.refs li b{color:var(--ink);font-weight:600}
+@media(max-width:760px){ol.refs{columns:1}}
+
+/* maker */
+.maker{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start;margin-top:10px}
+.maker .card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;position:sticky;top:96px}
+.avatar{width:96px;height:96px;border-radius:28px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-size:36px;font-weight:700;letter-spacing:-.04em}
+.maker .card h3{font-size:28px;margin-top:22px}
+.maker .card .role{color:var(--muted);margin-top:6px}
+.maker .card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.maker .card .links a{font-size:14px;text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line)}
+.maker .card .links a:hover{border-color:var(--lime)}
+.timeline{list-style:none;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.timeline .when{font-family:"Geist Mono",monospace;font-size:13px;color:var(--lime);padding-top:3px}
+.timeline h4{font-size:18px;font-weight:600}
+.timeline p{color:var(--muted);font-size:15.5px;margin-top:4px}
+@media(max-width:900px){.maker{grid-template-columns:1fr}.maker .card{position:static}.timeline li{grid-template-columns:1fr;gap:6px}}
+
+/* final cta */
+.final{text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 100%,rgba(212,242,92,.16),transparent 70%)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(40px,6vw,76px);font-weight:700;letter-spacing:-.04em}
+.final h2 em{font-style:normal;color:var(--lime)}
+.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+footer .sp{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--fg)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:700px){h2 br{display:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="">Verdaya</a>
+    <div class="links">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#screens">Screens</a>
+      <a href="#research">Research</a>
+      <a href="#maker">Maker</a>
+    </div>
+    <a class="btn btn-lime" href="https://verdaya.bamidelekay.workers.dev" target="_blank" rel="noopener">Try it live</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">AI crop doctor · works offline</span>
+      <h1>Snap a leaf.<br><em>Save the crop.</em></h1>
+      <p class="lead">Verdaya names a crop pest or disease from one leaf photo, then gives the cheapest plan that uses the least chemical, timed to local weather. It is built for Nigerian smallholders and the extension agents who serve them.</p>
+      <div class="cta">
+        <a class="btn btn-lime" href="https://verdaya.bamidelekay.workers.dev" target="_blank" rel="noopener">Try it live in your browser
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/kaybams/verdaya" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          View the code</a>
+      </div>
+      <p class="note">No install needed. Open it on a laptop or phone and try a scan with a sample leaf photo.</p>
+      <div class="chips">
+        <span class="chip"><b>19</b> pests and diseases</span>
+        <span class="chip"><b>8</b> crops</span>
+        <span class="chip"><b>4-step</b> IPM ladder</span>
+        <span class="chip"><b>₦</b> savings per plan</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone back"><img src="img/home.webp" alt="Verdaya home screen with weather, water need and scan button"></div>
+      <div class="phone front"><img src="img/diagnosis.webp" alt="Verdaya diagnosis screen naming fall armyworm on maize with 86% confidence"></div>
+      <div class="float f1">You save<b>₦62,000</b>vs 3 rounds of calendar spraying</div>
+      <div class="float f2"><b>Spray today 6 am to 12 pm</b>Rain 0% · wind 10 km/h</div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="row">
+    <span><b>1 : 6,466</b>extension workers to farmers in Nigeria</span>
+    <span><b>91%</b>of Kano tomato farmers spray pesticides</span>
+    <span><b>17%</b>understand the pre-harvest interval</span>
+    <span><b>40.9%</b>average yield gain from IPM projects</span>
+    <span><b>US$6.19bn</b>yearly maize losses to fall armyworm, upper estimate</span>
+    <span><b>30.7%</b>of baseline pesticide use under IPM</span>
+    <span><b>1 : 6,466</b>extension workers to farmers in Nigeria</span>
+    <span><b>91%</b>of Kano tomato farmers spray pesticides</span>
+    <span><b>17%</b>understand the pre-harvest interval</span>
+    <span><b>40.9%</b>average yield gain from IPM projects</span>
+    <span><b>US$6.19bn</b>yearly maize losses to fall armyworm, upper estimate</span>
+    <span><b>30.7%</b>of baseline pesticide use under IPM</span>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <span class="eyebrow reveal">The problem</span>
+    <h2 class="reveal">The advice farmers get pushes<br>more spraying, not better control.</h2>
+    <p class="lead reveal">Most Nigerian smallholders never see an extension agent. When a crop gets sick, they ask the agro-dealer, who sells pesticide. The result is a triple cost: money spent on sprays they may not need, residues on food harvested too soon, and pests that come back stronger.</p>
+    <div class="grid-stats">
+      <div class="stat hl s-a reveal"><span class="num">1 : 6,466</span><p>One extension worker for every 6,466 farmers in Nigeria.</p><small>NAERPM communiqué, Daily Trust, 5 Dec 2025</small></div>
+      <div class="stat s-b reveal"><span class="num">91%</span><p>of tomato farmers in Kano use pesticides (1,556 of 1,680).</p><small>Yami et al. 2025</small></div>
+      <div class="stat s-c reveal"><span class="num">17%</span><p>know what the pre-harvest interval means.</p><small>Yami et al. 2025</small></div>
+      <div class="stat s-d reveal"><span class="num">40%</span><p>harvest within 1 to 5 days of spraying, when the guideline is 7.</p><small>Yami et al. 2025</small></div>
+      <div class="stat s-e reveal"><span class="num">48%</span><p>of those spraying use DDVP, a WHO Class I hazardous product.</p><small>Yami et al. 2025</small></div>
+      <div class="stat s-f reveal"><span class="num">$2.5–6.2bn</span><p>yearly maize losses to fall armyworm across 12 African countries.</p><small><a href="https://doi.org/10.1564/v28_oct_02" target="_blank" rel="noopener">Day et al. 2017</a></small></div>
+    </div>
+    <div class="callout reveal"><b>The fix is known.</b> Across 85 integrated pest management (IPM) projects in 24 countries, yields rose 40.9% on average while pesticide use fell to 30.7% of the baseline (<a href="https://doi.org/10.3390/insects6010152" target="_blank" rel="noopener">Pretty and Bharucha 2015</a>). IPM spreads through farmer field schools, and Nigeria does not have enough facilitators. <b>Verdaya carries the IPM decision to the farmer at the moment a problem appears.</b></div>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">See it in two minutes</span>
+    <h2 class="reveal">From sick leaf to a costed plan.</h2>
+    <div class="video reveal" id="video">
+      <div class="poster">
+        <a class="play" href="https://verdaya.bamidelekay.workers.dev" target="_blank" rel="noopener" aria-label="Open the live app">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></a>
+        <h3>Demo video coming soon. Until then, try the real thing.</h3>
+        <p>Open the live app, choose a crop and scan the sample maize leaf. You get a diagnosis, a low-chemical plan and the naira saved in under a minute.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow reveal">How it works</span>
+    <h2 class="reveal">Three taps from a photo<br>to a measured result.</h2>
+    <p class="lead reveal">The AI names the problem. A vetted knowledge base decides the advice. That split is the core design choice: a language model can describe a leaf well, but it should never invent a pesticide dose.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="shot"><div class="phone"><img src="img/diagnosis.webp" alt="Diagnosis screen" loading="lazy"></div></div>
+        <div class="body"><div class="n">01 · Snap</div><h3>Photograph one leaf</h3><p>Live camera with a focus frame, or a gallery photo. The farmer can add a note such as "started after the rain". Photos are compressed to about 150 KB to save data.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="shot"><div class="phone"><img src="img/plan.webp" alt="Treatment plan screen" loading="lazy"></div></div>
+        <div class="body"><div class="n">02 · Plan</div><h3>Get the least toxic fix first</h3><p>An IPM ladder: cultural steps, then biological, then botanical, and a registered chemical only as a last resort. Every step is priced in naira against calendar spraying.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="shot"><div class="phone"><img src="img/impact.webp" alt="Impact screen" loading="lazy"></div></div>
+        <div class="body"><div class="n">03 · Measure</div><h3>See what it saved</h3><p>A spray window from local weather, a day-7 follow-up, and season totals of naira saved, kilograms of pesticide avoided and spray days skipped.</p></div>
+      </div>
+    </div>
+    <div class="arch reveal" style="margin-top:16px">
+      <div><span class="k">Phone</span><h4>Offline-first web app</h4><p>React PWA. Installs from the browser; log, symptom check and last forecast stay on the device.</p></div>
+      <div><span class="k">AI server</span><h4>Vision model, strict JSON</h4><p>Cloudflare Worker holds the key, fixes the model, rate-limits scans and stores nothing.</p></div>
+      <div><span class="k">Knowledge base</span><h4>19 problems, 8 crops</h4><p>Symptoms, thresholds, priced IPM ladder, and only NAFDAC-registered last-resort products.</p></div>
+      <div><span class="k">Weather</span><h4>Open-Meteo + FAO-56</h4><p>Spray when rain &lt; 40%, wind 3 to 15 km/h, under 32 °C. Water need from crop ET.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <span class="eyebrow reveal">Screens</span>
+    <h2 class="reveal">Designed for a shared Android phone<br>in bright sun.</h2>
+    <p class="lead reveal">High contrast, big targets, results read aloud, and the language chosen before anything else. Scroll to see the core journey.</p>
+    <p class="sample-note reveal">Screens show a sample farm so every feature is visible. A new user starts empty and sees only what they enter.</p>
+  </div>
+  <div class="gallery" tabindex="0" aria-label="App screenshots">
+    <figure><div class="phone"><img src="img/welcome.webp" alt="Welcome screen" loading="lazy"></div><figcaption>Welcome<span>Language first, and an offline symptom check for no-signal fields.</span></figcaption></figure>
+    <figure><div class="phone"><img src="img/home.webp" alt="Home screen" loading="lazy"></div><figcaption>Home<span>Today's weather, spray window and water need for the farm.</span></figcaption></figure>
+    <figure><div class="phone"><img src="img/diagnosis.webp" alt="Diagnosis screen" loading="lazy"></div><figcaption>Diagnosis<span>Name, confidence, severity, signs to confirm and look-alikes.</span></figcaption></figure>
+    <figure><div class="phone"><img src="img/plan.webp" alt="Plan screen" loading="lazy"></div><figcaption>Treatment plan<span>Least toxic first, each step priced, savings up front.</span></figcaption></figure>
+    <figure><div class="phone"><img src="img/fields.webp" alt="Fields screen" loading="lazy"></div><figcaption>Fields<span>5-day spray window and FAO-56 irrigation need.</span></figcaption></figure>
+    <figure><div class="phone"><img src="img/impact.webp" alt="Impact screen" loading="lazy"></div><figcaption>Impact<span>Season totals to share with an agent or cooperative.</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="safety" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow reveal">Built to be trusted</span>
+    <h2 class="reveal">An honest AI that says<br>when it is not sure.</h2>
+    <div class="guards">
+      <div class="guard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Safe advice</h3>
+        <ul><li>Confidence under 45% becomes "not sure", routed to a retake or symptom check</li><li>Unknown problems get only non-chemical steps and a referral</li><li>The AI never writes a pesticide dose</li><li>Pre-harvest interval and protective equipment on every chemical step</li></ul>
+      </div>
+      <div class="guard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M3 3l18 18"/></svg></div>
+        <h3>Works without signal</h3>
+        <ul><li>Installs from the browser, no app store needed</li><li>Offline symptom check covers all 19 problems</li><li>Photos queue and are read when signal returns</li><li>Last forecast cached on the phone</li></ul>
+      </div>
+      <div class="guard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Private by default</h3>
+        <ul><li>Log, photos and settings stay on the phone</li><li>Only the photo, crop and note reach the AI server</li><li>The server stores nothing and holds the only key</li><li>Never sells inputs, so advice has no reason to push chemicals</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="paper">
+  <div class="wrap">
+    <span class="eyebrow reveal">Research and evidence</span>
+    <h2 class="reveal">Plant-ID apps exist.<br>What happens after the name doesn't.</h2>
+    <p class="lead reveal">Verdaya does not compete on naming the disease. It competes on what comes next: a low-chemical plan priced in naira, timed to the weather, and checked a week later.</p>
+
+    <div class="cols">
+      <div class="pcard reveal">
+        <h3>Where existing tools fall short</h3>
+        <div class="tbl-scroll">
+        <table class="cmp">
+          <thead><tr><th>Product</th><th>Gap for a Nigerian smallholder</th></tr></thead>
+          <tbody>
+            <tr><td>Plantix</td><td>80% of users in India; sells agrochemicals through its marketplace, a conflict for IPM</td></tr>
+            <tr><td>PlantVillage Nuru</td><td>Few crops; diagnosis only, no costed plan or follow-up</td></tr>
+            <tr><td>Agrio</td><td>Generic advice, not priced in naira or tuned to Nigerian crops</td></tr>
+            <tr><td>Farm-record apps</td><td>Weather and markets, but no photo diagnosis</td></tr>
+            <tr class="us"><td>Verdaya</td><td>Honest diagnosis, costed IPM plan, spray-safety check and a measured result</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <h3>Why lab accuracy is not enough</h3>
+        <p>Models that score near perfect in the lab drop sharply in real fields. Verdaya is designed around that drop: it states its confidence and refuses to guess.</p>
+        <div class="bar"><div class="lbl"><span>Mohanty et al. 2016, lab test set</span><b>99.35%</b></div><div class="track"><div class="fill" style="width:99.35%"></div></div></div>
+        <div class="bar"><div class="lbl"><span>Same model, photos from other sources</span><b>31.4%</b></div><div class="track"><div class="fill low" style="width:31.4%"></div></div></div>
+        <div class="bar"><div class="lbl"><span>Ramcharan et al. 2019, on-phone, clear symptoms</span><b>80.6%</b></div><div class="track"><div class="fill" style="width:80.6%"></div></div></div>
+        <div class="bar"><div class="lbl"><span>Same study, mild symptoms</span><b>43.2%</b></div><div class="track"><div class="fill low" style="width:43.2%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:16px">
+      <div class="pcard reveal">
+        <h3>Who it serves</h3>
+        <p>Only about 15% of rural farm households in Nigeria owned a smartphone in 2018/19 (Kouandou and Laajimi 2026). So Verdaya works through intermediaries as well as farmers: the smallholder on a shared phone, the extension agent covering 3,000+ farmers, and the cooperative lead who needs early warning and proof of safe practice for buyers.</p>
+      </div>
+      <div class="pcard reveal">
+        <h3>Who pays</h3>
+        <p>Farmers get the core app free. Institutions that already pay for extension (state ADPs, NGOs, cooperatives, off-takers) pay for agent licences and dashboards. Digital advice raises yields by about 4% with benefits around ten times its cost (Fabregas, Kremer and Schilbach 2019), which is the core case to those buyers.</p>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:64px;font-size:26px">Where the build stands</h3>
+    <div class="status">
+      <div class="pcard reveal"><span class="tag b">Built</span>
+        <ul><li>Camera scan, AI diagnosis, read aloud</li><li>Offline symptom check, 19 problems, 8 crops</li><li>IPM plan with costs and an editable baseline</li><li>Spray window and FAO-56 water need</li><li>Farm log, CSV export, impact dashboard</li><li>Installable offline app and secure AI server</li></ul></div>
+      <div class="pcard reveal"><span class="tag d">Designed in Figma</span>
+        <ul><li>Day-7 follow-up with after photo</li><li>Offline photo queue</li><li>Pest alerts map from anonymous scans</li><li>Full design system and user flow map</li></ul></div>
+      <div class="pcard reveal"><span class="tag p">Planned</span>
+        <ul><li>SMS fallback for feature phones</li><li>Multi-farmer agent mode</li><li>More local-language voice content</li></ul></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:64px;font-size:26px">How it will be evaluated</h3>
+    <p class="lead reveal" style="margin-top:10px">Two stages, both designed so the results could be published: first whether the diagnosis is right, then whether farmers spray less and earn more.</p>
+    <div class="pilot">
+      <div class="pcard reveal"><div class="num">~1,000</div><p>field photos of maize, cassava, tomato and cowpea in Oyo State, labelled by two plant pathologists</p></div>
+      <div class="pcard reveal"><div class="num">40</div><p>villages, cluster-randomised over one rainy season, with the state ADP as partner</p></div>
+      <div class="pcard reveal"><div class="num">~600</div><p>farmers, half using Verdaya with agent onboarding, half with usual practice</p></div>
+      <div class="pcard reveal"><div class="num">kg/ha</div><p>primary outcome: spray rounds and active ingredient per hectare; yield and income second</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="references" class="paper" style="padding-top:0;border-top:1px solid var(--paper-line)">
+  <div class="wrap" style="padding-top:90px">
+    <span class="eyebrow reveal">References</span>
+    <h2 class="reveal" style="font-size:clamp(28px,3.6vw,42px)">Sources behind the numbers</h2>
+    <ol class="refs">
+      <li><b>Allen, R.G. et al. (1998).</b> Crop evapotranspiration: guidelines for computing crop water requirements. FAO Irrigation and Drainage Paper 56. <a href="https://www.fao.org/4/x0490e/x0490e00.htm" target="_blank" rel="noopener">fao.org</a></li>
+      <li><b>Day, R. et al. (2017).</b> Fall armyworm: impacts and implications for Africa. Outlooks on Pest Management 28(5). <a href="https://doi.org/10.1564/v28_oct_02" target="_blank" rel="noopener">doi:10.1564/v28_oct_02</a></li>
+      <li><b>Fabregas, R., Kremer, M. and Schilbach, F. (2019).</b> Realizing the potential of digital development: the case of agricultural advice. Science 366(6471). <a href="https://pubmed.ncbi.nlm.nih.gov/31831641/" target="_blank" rel="noopener">PubMed 31831641</a></li>
+      <li><b>Islam, M.R. et al. (2023).</b> Machine learning enabled IoT system for soil nutrients monitoring and crop recommendation. Journal of Agriculture and Food Research 14:100880. <a href="https://www.sciencedirect.com/science/article/pii/S2666154323003873" target="_blank" rel="noopener">sciencedirect.com</a></li>
+      <li><b>Kouandou, A. and Laajimi, R. (2026).</b> Smartphones in the villages: impacts on agricultural intensification in Nigeria. Agricultural and Resource Economics Review 55(1), 43–75. <a href="https://www.cambridge.org/core/product/587E71C6D70666C1EAE1EEC8E42C05C1/core-reader" target="_blank" rel="noopener">cambridge.org</a></li>
+      <li><b>MRR Evidence Insight (2024).</b> Willingness to pay for agro-weather information in Kenya. UC Davis BASIS. <a href="https://basis.ucdavis.edu/sites/g/files/dgvnsk466/files/2024-01/MRR%20Evidence%20Insight%202024-01_Kenya%20Willingness%20to%20Pay.pdf" target="_blank" rel="noopener">basis.ucdavis.edu</a></li>
+      <li><b>Mohanty, S.P., Hughes, D.P. and Salathé, M. (2016).</b> Using deep learning for image-based plant disease detection. Frontiers in Plant Science 7:1419. <a href="https://doi.org/10.3389/fpls.2016.01419" target="_blank" rel="noopener">doi:10.3389/fpls.2016.01419</a></li>
+      <li><b>NAERPM (2025).</b> Communiqué on extension worker ratios, reported in Daily Trust, 5 December 2025.</li>
+      <li><b>Oyinbo, O., Chamberlin, J. and Maertens, M. (2024).</b> Try before you buy: experimental evidence on willingness to pay for tailored extension advice in Nigeria. EiA report. <a href="https://agris.fao.org/search/ru/records/6798e8c9d6a63682f04634a5" target="_blank" rel="noopener">AGRIS</a></li>
+      <li><b>Pretty, J. and Bharucha, Z.P. (2015).</b> Integrated pest management for sustainable intensification of agriculture in Asia and Africa. Insects 6(1). <a href="https://doi.org/10.3390/insects6010152" target="_blank" rel="noopener">doi:10.3390/insects6010152</a></li>
+      <li><b>Ramcharan, A. et al. (2019).</b> A mobile-based deep learning model for cassava disease diagnosis. Frontiers in Plant Science 10:272. <a href="https://doi.org/10.3389/fpls.2019.00272" target="_blank" rel="noopener">doi:10.3389/fpls.2019.00272</a></li>
+      <li><b>Tomlinson, K.R. et al. (2017).</b> Cassava brown streak disease: historical timeline, current knowledge and future prospects. Molecular Plant Pathology 19(5). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5947582" target="_blank" rel="noopener">PMC5947582</a></li>
+      <li><b>Yami, M. et al. (2025).</b> Farmers' pesticide use, disposal behavior, and pre-harvest interval: a case study from Nigeria. Frontiers in Sustainable Food Systems. <a href="https://doi.org/10.3389/fsufs.2025.1520943" target="_blank" rel="noopener">doi:10.3389/fsufs.2025.1520943</a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="maker">
+  <div class="wrap">
+    <span class="eyebrow reveal">About the maker</span>
+    <h2 class="reveal">An agricultural engineer<br>who designs software.</h2>
+    <div class="maker">
+      <div class="card reveal">
+        <div class="avatar">KB</div>
+        <h3>Kayode Bamidele</h3>
+        <p class="role">Founder of Verdaya · Abeokuta, Nigeria</p>
+        <p style="color:var(--muted);margin-top:18px;font-size:15.5px">I want to combine engineering, data and field practice to make precision and sustainable agriculture usable by small farms in West Africa.</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/kayodebamidele" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/kaybams" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.figma.com/design/SI6e7kQQsxu96Ow72wV5NF" target="_blank" rel="noopener">Figma file</a>
+        </div>
+      </div>
+      <ol class="timeline">
+        <li class="reveal"><span class="when">2026</span><div><h4>Built Verdaya end to end</h4><p>Research, product design in Figma, a working offline app, a secure AI server, and a knowledge base of 19 pests and diseases with priced IPM ladders.</p></div></li>
+        <li class="reveal"><span class="when">2021–now</span><div><h4>Product designer, five years</h4><p>Mobile and web apps across telehealth (Cloud Clinic, DiagnoStar Health), grocery (Nimble, Canada) and property, from research to shipped interfaces and design systems.</p></div></li>
+        <li class="reveal"><span class="when">2014–2019</span><div><h4>BEng, Agricultural and Bio-resources Engineering</h4><p>Federal University of Agriculture, Abeokuta. GPA 4.12/5.00, top 3 of 48. Grade A in irrigation, hydrology, farm machinery and crop production. Final project: a shea nut oil extracting machine.</p></div></li>
+        <li class="reveal"><span class="when">Training</span><div><h4>National Centre for Agricultural Mechanization</h4><p>Hands-on training in agricultural machinery design and fabrication. Also the Venture in Management Programme at Lagos Business School (2020).</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Fewer sprays.<br><em>Safer food. More naira.</em></h2>
+    <p class="lead" style="margin:18px auto 0">Try a scan with the sample leaf. It takes under a minute and works in any browser.</p>
+    <div class="cta">
+      <a class="btn btn-lime" href="https://verdaya.bamidelekay.workers.dev" target="_blank" rel="noopener">Try Verdaya live</a>
+      <a class="btn btn-ghost" href="https://github.com/kaybams/verdaya" target="_blank" rel="noopener">Read the code on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" style="font-size:16px"><img src="img/logo.svg" alt="" style="width:24px;height:24px">Verdaya</a>
+    <span>© 2026 Kayode Bamidele</span>
+    <div class="sp">
+      <a href="https://verdaya.bamidelekay.workers.dev" target="_blank" rel="noopener">Live app</a>
+      <a href="https://github.com/kaybams/verdaya" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://verdaya.bamidelekay.workers.dev/privacy.html" target="_blank" rel="noopener">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Demo video: paste a YouTube or Vimeo embed URL (or an .mp4 path) here once recorded.
+const DEMO_VIDEO = "";
+if (DEMO_VIDEO) {
+  const box = document.getElementById("video");
+  box.replaceChildren();
+  if (/\.mp4($|\?)/.test(DEMO_VIDEO)) {
+    const v = document.createElement("video");
+    v.src = DEMO_VIDEO; v.controls = true; v.preload = "metadata"; v.poster = "img/og.jpg";
+    box.appendChild(v);
+  } else {
+    const f = document.createElement("iframe");
+    f.src = DEMO_VIDEO; f.title = "Verdaya demo"; f.allowFullscreen = true;
+    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
+    box.appendChild(f);
+  }
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
