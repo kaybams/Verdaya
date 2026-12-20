@@ -11,6 +11,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
+      injectRegister: false,
       includeAssets: ["icon.svg"],
       manifest: {
         name: "Verdaya",
@@ -27,7 +28,13 @@ export default defineConfig({
           { src: "maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,jpg,woff2}"] },
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,svg,png,jpg,woff2}"],
+        cacheId: "verdaya-v2",
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+      },
     }),
   ],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
