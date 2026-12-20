@@ -228,11 +228,16 @@ export function Settings() {
             <Input size="lg" type="password" autoComplete="off" placeholder="sk-ant-…" value={s.apiKey} onChange={(e) => set({ apiKey: e.target.value.trim() })} />
             <FieldDescription>Stored only on this phone, for testing.</FieldDescription>
           </Field>
-          <p className="flex items-center gap-2 text-muted-foreground text-xs"><Server className="size-4" />Without either, use the offline symptom check.</p>
+          <p className="flex items-center gap-2 text-muted-foreground text-xs"><Server className="size-4" />{import.meta.env.VITE_BUILTIN_AI === "1" ? "Leave both empty to use the built-in FarmLens server." : "Without either, use the offline symptom check."}</p>
         </section>
         <Button size="xl" variant="outline" className="h-12 rounded-full" onClick={() => { set({ onboarded: false }); go("welcome"); }}>
           Run setup again
         </Button>
+        <p className="px-2 text-center text-muted-foreground text-xs leading-relaxed">
+          Photos: maize field by Emma Oruk, armyworm damage by Wee Hong, both{" "}
+          <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>{" "}
+          via Wikimedia Commons. Forecast by Open-Meteo.
+        </p>
       </div>
     </Screen>
   );
