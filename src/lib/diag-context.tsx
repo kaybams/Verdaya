@@ -8,7 +8,7 @@ const Ctx = createContext<{ diag: Diagnosis | null; setDiag: (d: Diagnosis | nul
 
 function load(): Diagnosis | null {
   try {
-    const v = sessionStorage.getItem("farmlens.diag");
+    const v = sessionStorage.getItem("verdaya.diag");
     return v ? JSON.parse(v) : null;
   } catch {
     return null;
@@ -20,7 +20,7 @@ export function DiagProvider({ children }: { children: ReactNode }) {
   const setDiag = (d: Diagnosis | null) => {
     set(d);
     try {
-      sessionStorage.setItem("farmlens.diag", JSON.stringify(d));
+      sessionStorage.setItem("verdaya.diag", JSON.stringify(d));
     } catch {
       /* photo may be too large to keep; fine */
     }

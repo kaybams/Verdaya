@@ -36,7 +36,7 @@ export async function getForecast(lat: number, lon: number, place: string): Prom
     fetchedAt: Date.now(),
   };
   try {
-    localStorage.setItem("farmlens.wx.v1", JSON.stringify(f));
+    localStorage.setItem("verdaya.wx.v1", JSON.stringify(f));
   } catch {
     /* ignore */
   }
@@ -45,7 +45,7 @@ export async function getForecast(lat: number, lon: number, place: string): Prom
 
 export function cachedForecast(): Forecast | null {
   try {
-    const v = localStorage.getItem("farmlens.wx.v1");
+    const v = localStorage.getItem("verdaya.wx.v1");
     return v ? JSON.parse(v) : null;
   } catch {
     return null;

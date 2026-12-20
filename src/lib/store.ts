@@ -65,7 +65,7 @@ function migrate(raw: Partial<Settings>): Settings {
 
 function readSettings(): Settings {
   try {
-    const v = localStorage.getItem("farmlens.settings.v1");
+    const v = localStorage.getItem("verdaya.settings.v1");
     return v ? migrate(JSON.parse(v)) : DEFAULT_SETTINGS;
   } catch {
     return DEFAULT_SETTINGS;
@@ -87,6 +87,17 @@ function readArr<T>(key: string): T[] {
   }
 }
 
+// Earlier builds saved data under "farmlens.*" keys. Move it once so nobody loses their log.
+try {
+  for (const k of ["settings.v1", "log.v1", "wx.v1"]) {
+    const old = localStorage.getItem("farmlens." + k);
+    if (old != null && localStorage.getItem("verdaya." + k) == null) localStorage.setItem("verdaya." + k, old);
+    if (old != null) localStorage.removeItem("farmlens." + k);
+  }
+} catch {
+  /* storage blocked */
+}
+
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -100,7 +111,7 @@ export function useSettings(): [Settings, (p: Partial<Settings>) => void] {
   const update = useCallback((p: Partial<Settings>) => {
     const next = { ...readSettings(), ...p };
     try {
-      localStorage.setItem("farmlens.settings.v1", JSON.stringify(next));
+      localStorage.setItem("verdaya.settings.v1", JSON.stringify(next));
     } catch {
       /* storage full or blocked */
     }
@@ -110,16 +121,16 @@ export function useSettings(): [Settings, (p: Partial<Settings>) => void] {
 }
 
 export function useLog(): [LogEntry[], (e: LogEntry) => void, () => void] {
-  const [log, setLog] = useState(() => readArr<LogEntry>("farmlens.log.v1"));
+  const [log, setLog] = useState(() => readArr<LogEntry>("verdaya.log.v1"));
   useEffect(() => {
-    const l = () => setLog(readArr<LogEntry>("farmlens.log.v1"));
+    const l = () => setLog(readArr<LogEntry>("verdaya.log.v1"));
     listeners.add(l);
     return () => void listeners.delete(l);
   }, []);
   const add = useCallback((e: LogEntry) => {
-    const next = [e, ...readArr<LogEntry>("farmlens.log.v1")];
+    const next = [e, ...readArr<LogEntry>("verdaya.log.v1")];
     try {
-      localStorage.setItem("farmlens.log.v1", JSON.stringify(next));
+      localStorage.setItem("verdaya.log.v1", JSON.stringify(next));
     } catch {
       /* ignore */
     }
@@ -127,7 +138,7 @@ export function useLog(): [LogEntry[], (e: LogEntry) => void, () => void] {
   }, []);
   const clear = useCallback(() => {
     try {
-      localStorage.setItem("farmlens.log.v1", "[]");
+      localStorage.setItem("verdaya.log.v1", "[]");
     } catch {
       /* ignore */
     }
