@@ -7,8 +7,7 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { Skeleton } from "@/components/ui/skeleton";
 import { toastManager } from "@/components/ui/toast";
 import { Pill, Screen } from "@/components/shell";
-import { CROPS } from "@/lib/kb";
-import { useSettings } from "@/lib/store";
+import { farmLine, useSettings } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { getForecast, searchPlace, sprayRating, waterNeed, weekday, windowText } from "@/lib/weather";
 import { useForecast } from "./home";
@@ -29,8 +28,8 @@ export function Fields() {
   const [busy, setBusy] = useState(false);
 
   const d = f?.days[sel];
-  const need = d ? waterNeed(d, s.crop, s.stage) : 0;
-  const week = f ? f.days.reduce((a, x) => a + waterNeed(x, s.crop, s.stage), 0) : 0;
+  const need = d ? waterNeed(d, s.crop || "other", s.stage) : 0;
+  const week = f ? f.days.reduce((a, x) => a + waterNeed(x, s.crop || "other", s.stage), 0) : 0;
   const r = d ? sprayRating(d) : null;
 
   const refresh = async () => {
@@ -59,9 +58,9 @@ export function Fields() {
         <img src="./img/field.jpg" alt="" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background" />
         <div className="absolute inset-x-5 bottom-4">
-          <h1 className="font-semibold text-[28px] tracking-tight">{s.farm}</h1>
+          <h1 className="font-semibold text-[28px] tracking-tight">{s.farm || (s.name ? `${s.name}’s farm` : "Your farm")}</h1>
           <p className="flex items-center gap-1.5 text-muted-foreground text-sm">
-            <MapPin className="size-4" /> {s.place ?? "No location yet"} · {CROPS[s.crop]} · {s.ha} ha
+            <MapPin className="size-4" /> {[s.place ?? "No location yet", farmLine(s, false)].filter(Boolean).join(" · ")}
           </p>
         </div>
         {f && (

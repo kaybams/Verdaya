@@ -1,5 +1,5 @@
-import { Globe, LocateFixed, Search } from "lucide-react";
-import { useState } from "react";
+import { ChevronLeft, Globe, LocateFixed, Search } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -11,17 +11,23 @@ import { searchPlace } from "@/lib/weather";
 
 export const LANGS = ["English", "Nigerian Pidgin", "Yoruba", "Hausa", "Igbo", "French"];
 
+export function Mark({ className = "size-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 512 512" className={className} aria-hidden="true">
+      <rect width="512" height="512" rx="116" fill="#D4F25C" />
+      <g fill="#0B2A1A">
+        <path d="M246 408 C 170 372 112 290 118 118 C 200 150 252 250 246 408 Z" />
+        <path d="M266 408 C 342 372 400 290 394 118 C 312 150 260 250 266 408 Z" />
+        <path d="M256 96 C 261 140 272 151 316 156 C 272 161 261 172 256 216 C 251 172 240 161 196 156 C 240 151 251 140 256 96 Z" />
+      </g>
+    </svg>
+  );
+}
+
 export function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <svg viewBox="0 0 512 512" className="size-8" aria-hidden="true">
-        <rect width="512" height="512" rx="116" fill="#D4F25C" />
-        <g fill="#0B2A1A">
-          <path d="M246 408 C 170 372 112 290 118 118 C 200 150 252 250 246 408 Z" />
-          <path d="M266 408 C 342 372 400 290 394 118 C 312 150 260 250 266 408 Z" />
-          <path d="M256 96 C 261 140 272 151 316 156 C 272 161 261 172 256 216 C 251 172 240 161 196 156 C 240 151 251 140 256 96 Z" />
-        </g>
-      </svg>
+      <Mark />
       <span className="font-semibold text-lg">Verdaya</span>
     </div>
   );
@@ -61,25 +67,34 @@ export function Welcome() {
           <Button size="xl" className="h-14 rounded-full text-base" onClick={() => go("setup")}>
             Get started
           </Button>
-          <Button
-            size="xl"
-            variant="ghost"
-            className="h-12 rounded-full text-base"
-            onClick={() => {
-              set({ onboarded: true });
-              go("symptoms");
-            }}
-          >
-            Use offline symptom check
-          </Button>
         </div>
       </div>
     </div>
   );
 }
 
+
+/** Shown every time the app opens, then hands over to onboarding or home. */
+export function Splash({ onDone }: { onDone: () => void }) {
+  useEffect(() => {
+    const t = setTimeout(onDone, 1400);
+    return () => clearTimeout(t);
+  }, [onDone]);
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 bg-background" role="status" aria-label="Verdaya is starting">
+      <Mark className="size-24 animate-[splash_1.2s_ease-out]" />
+      <span className="font-semibold text-3xl tracking-tight">Verdaya</span>
+      <span className="text-muted-foreground text-sm">Your crop doctor</span>
+    </div>
+  );
+}
+
+const STEPS = ["You", "Crop", "Field size", "Location"] as const;
+
 export function Setup() {
   const [s, set] = useSettings();
+  const [step, setStep] = useState(0);
+  const [haText, setHaText] = useState(s.ha > 0 ? String(s.ha) : "");
   const [q, setQ] = useState(s.place ?? "");
   const [hits, setHits] = useState<{ label: string; lat: number; lon: number }[]>([]);
   const [msg, setMsg] = useState("");
@@ -109,90 +124,139 @@ export function Setup() {
     }
   };
 
+  const ha = Number(haText);
+  const ok = [s.name.trim().length > 0, s.crop !== "", ha > 0 && ha <= 10000, true][step];
+  const next = () => {
+    if (step === 2) set({ ha: Math.round(ha * 100) / 100 });
+    if (step < STEPS.length - 1) return setStep(step + 1);
+    set({ onboarded: true, v: 2 });
+    go("home");
+  };
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 pt-safe pb-safe">
-      <Logo />
-      <div>
-        <h1 className="font-semibold text-3xl tracking-tight">Tell us about your farm</h1>
-        <p className="mt-1 text-muted-foreground">This sets your crop, field size and local weather.</p>
-      </div>
-      <Field>
-        <FieldLabel>Your name</FieldLabel>
-        <Input size="lg" value={s.name} onChange={(e) => set({ name: e.target.value })} placeholder="Kayode" />
-      </Field>
-      <Field>
-        <FieldLabel>Farm name</FieldLabel>
-        <Input size="lg" value={s.farm} onChange={(e) => set({ farm: e.target.value })} placeholder="Ibadan farm" />
-      </Field>
-      <div>
-        <p className="mb-2 font-medium text-sm">Main crop</p>
-        <div className="flex flex-wrap gap-2">
-          {(Object.keys(CROPS) as CropId[]).map((c) => (
-            <Toggle
-              key={c}
-              variant="outline"
-              pressed={s.crop === c}
-              onPressedChange={() => set({ crop: c })}
-              className="h-10 rounded-full px-4 data-pressed:border-primary data-pressed:bg-primary dark:data-pressed:bg-primary data-pressed:text-primary-foreground"
-            >
-              {CROPS[c]}
-            </Toggle>
+      <div className="flex items-center gap-3">
+        <Button
+          aria-label="Back"
+          variant="secondary"
+          size="icon-xl"
+          className="rounded-full"
+          onClick={() => (step === 0 ? go("welcome") : setStep(step - 1))}
+        >
+          <ChevronLeft />
+        </Button>
+        <div className="flex flex-1 gap-1.5" aria-label={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}>
+          {STEPS.map((x, i) => (
+            <span key={x} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-primary" : "bg-secondary"}`} />
           ))}
         </div>
       </div>
-      <Field>
-        <FieldLabel>Field size (hectares)</FieldLabel>
-        <Input
-          size="lg"
-          type="number"
-          inputMode="decimal"
-          min={0.05}
-          step={0.05}
-          value={String(s.ha)}
-          onChange={(e) => set({ ha: Math.max(0.05, Number(e.target.value) || 1) })}
-        />
-      </Field>
-      <div>
-        <p className="mb-2 font-medium text-sm">Farm location (for spray and water advice)</p>
-        <div className="flex gap-2">
-          <Input size="lg" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Town or village" onKeyDown={(e) => e.key === "Enter" && find()} />
-          <Button size="icon-xl" variant="secondary" aria-label="Search town" onClick={find}>
-            <Search />
-          </Button>
-          <Button size="icon-xl" variant="secondary" aria-label="Use my location" onClick={locate}>
-            <LocateFixed />
-          </Button>
-        </div>
-        {msg && <p className="mt-2 text-muted-foreground text-sm" aria-live="polite">{msg}</p>}
-        {hits.length > 0 && (
-          <div className="mt-2 flex flex-col gap-1">
-            {hits.map((h) => (
-              <button
-                type="button"
-                key={h.label + h.lat}
-                className="min-h-11 rounded-lg px-3 text-left text-sm hover:bg-accent"
-                onClick={() => {
-                  set({ lat: h.lat, lon: h.lon, place: h.label });
-                  setQ(h.label);
-                  setHits([]);
-                  setMsg("Location saved.");
-                }}
+
+      {step === 0 && (
+        <>
+          <div>
+            <h1 className="font-semibold text-3xl tracking-tight">What should we call you?</h1>
+            <p className="mt-1 text-muted-foreground">Your name stays on this phone.</p>
+          </div>
+          <Field>
+            <FieldLabel>Your name</FieldLabel>
+            <Input size="lg" autoFocus value={s.name} onChange={(e) => set({ name: e.target.value })} placeholder="First name" />
+          </Field>
+          <Field>
+            <FieldLabel>Farm name (optional)</FieldLabel>
+            <Input size="lg" value={s.farm} onChange={(e) => set({ farm: e.target.value })} placeholder="For example, Oke-Ogun farm" />
+          </Field>
+        </>
+      )}
+
+      {step === 1 && (
+        <>
+          <div>
+            <h1 className="font-semibold text-3xl tracking-tight">What do you grow most?</h1>
+            <p className="mt-1 text-muted-foreground">You can scan other crops too. This sets your water advice.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(Object.keys(CROPS) as CropId[]).map((c) => (
+              <Toggle
+                key={c}
+                variant="outline"
+                pressed={s.crop === c}
+                onPressedChange={() => set({ crop: c })}
+                className="h-11 rounded-full px-4 data-pressed:border-primary data-pressed:bg-primary dark:data-pressed:bg-primary data-pressed:text-primary-foreground"
               >
-                {h.label}
-              </button>
+                {CROPS[c]}
+              </Toggle>
             ))}
           </div>
-        )}
-      </div>
-      <Button
-        size="xl"
-        className="mt-auto h-14 rounded-full text-base"
-        onClick={() => {
-          set({ onboarded: true });
-          go("home");
-        }}
-      >
-        Continue
+        </>
+      )}
+
+      {step === 2 && (
+        <>
+          <div>
+            <h1 className="font-semibold text-3xl tracking-tight">How big is your field?</h1>
+            <p className="mt-1 text-muted-foreground">Used to price your plan and work out water. One hectare is about 2.5 acres.</p>
+          </div>
+          <Field>
+            <FieldLabel>Field size (hectares)</FieldLabel>
+            <Input
+              size="lg"
+              autoFocus
+              type="number"
+              inputMode="decimal"
+              min={0.01}
+              step={0.05}
+              value={haText}
+              onChange={(e) => setHaText(e.target.value)}
+              placeholder="For example, 0.5"
+            />
+          </Field>
+          {haText !== "" && !(ha > 0) && <p className="text-destructive-foreground text-sm">Enter a size above 0.</p>}
+        </>
+      )}
+
+      {step === 3 && (
+        <>
+          <div>
+            <h1 className="font-semibold text-3xl tracking-tight">Where is your farm?</h1>
+            <p className="mt-1 text-muted-foreground">For spray windows and daily water needs. You can skip this and add it later.</p>
+          </div>
+          <div>
+            <div className="flex gap-2">
+              <Input size="lg" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Town or village" onKeyDown={(e) => e.key === "Enter" && find()} />
+              <Button size="icon-xl" variant="secondary" aria-label="Search town" onClick={find}>
+                <Search />
+              </Button>
+              <Button size="icon-xl" variant="secondary" aria-label="Use my location" onClick={locate}>
+                <LocateFixed />
+              </Button>
+            </div>
+            {msg && <p className="mt-2 text-muted-foreground text-sm" aria-live="polite">{msg}</p>}
+            {hits.length > 0 && (
+              <div className="mt-2 flex flex-col gap-1">
+                {hits.map((h) => (
+                  <button
+                    type="button"
+                    key={h.label + h.lat}
+                    className="min-h-11 rounded-lg px-3 text-left text-sm hover:bg-accent"
+                    onClick={() => {
+                      set({ lat: h.lat, lon: h.lon, place: h.label });
+                      setQ(h.label);
+                      setHits([]);
+                      setMsg("Location saved.");
+                    }}
+                  >
+                    {h.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      )}
+
+      <Button size="xl" className="mt-auto h-14 rounded-full text-base" disabled={!ok} onClick={next}>
+        {step < STEPS.length - 1 ? "Continue" : s.lat == null ? "Skip for now" : "Finish"}
       </Button>
     </div>
   );

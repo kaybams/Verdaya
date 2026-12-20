@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import type { CropId } from "./kb";
+import { CROPS, type CropId } from "./kb";
 
 export interface Settings {
   name: string;
   farm: string;
-  crop: CropId;
+  /** Empty until the farmer picks a crop in onboarding. */
+  crop: CropId | "";
+  /** 0 until the farmer enters a field size in onboarding. */
   ha: number;
   lang: string;
   lat?: number;
@@ -16,6 +18,8 @@ export interface Settings {
   /** Optional URL of a Verdaya proxy that holds the key server-side. */
   proxyUrl: string;
   onboarded: boolean;
+  /** Settings format. 2 = no made-up defaults (farm, crop, size come only from the farmer). */
+  v?: number;
 }
 
 export interface LogEntry {
@@ -35,23 +39,42 @@ export interface LogEntry {
 
 export const DEFAULT_SETTINGS: Settings = {
   name: "",
-  farm: "My farm",
-  crop: "maize",
-  ha: 1,
+  farm: "",
+  crop: "",
+  ha: 0,
   lang: "English",
   stage: "mid",
   apiKey: "",
   proxyUrl: "",
   onboarded: false,
+  v: 2,
 };
 
-function read<T>(key: string, fallback: T): T {
-  try {
-    const v = localStorage.getItem(key);
-    return v ? { ...fallback, ...JSON.parse(v) } : fallback;
-  } catch {
-    return fallback;
+/** Older versions filled in "My farm", maize and 1 ha for everyone. Drop those
+ *  made-up values and ask the farmer again, keeping anything they really typed. */
+function migrate(raw: Partial<Settings>): Settings {
+  const s = { ...DEFAULT_SETTINGS, ...raw };
+  if (raw.v !== 2) {
+    if (s.farm === "My farm") s.farm = "";
+    s.ha = 0;
+    s.onboarded = false;
+    s.v = 2;
   }
+  return s;
+}
+
+function readSettings(): Settings {
+  try {
+    const v = localStorage.getItem("farmlens.settings.v1");
+    return v ? migrate(JSON.parse(v)) : DEFAULT_SETTINGS;
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
+
+/** Short line about the farm built only from what the farmer entered. */
+export function farmLine(s: Settings, withName = true): string {
+  return [withName ? s.farm : "", s.crop ? CROPS[s.crop] : "", s.ha > 0 ? `${s.ha} ha` : ""].filter(Boolean).join(" · ");
 }
 
 function readArr<T>(key: string): T[] {
@@ -68,14 +91,14 @@ const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
 export function useSettings(): [Settings, (p: Partial<Settings>) => void] {
-  const [s, setS] = useState(() => read("farmlens.settings.v1", DEFAULT_SETTINGS));
+  const [s, setS] = useState(() => readSettings());
   useEffect(() => {
-    const l = () => setS(read("farmlens.settings.v1", DEFAULT_SETTINGS));
+    const l = () => setS(readSettings());
     listeners.add(l);
     return () => void listeners.delete(l);
   }, []);
   const update = useCallback((p: Partial<Settings>) => {
-    const next = { ...read("farmlens.settings.v1", DEFAULT_SETTINGS), ...p };
+    const next = { ...readSettings(), ...p };
     try {
       localStorage.setItem("farmlens.settings.v1", JSON.stringify(next));
     } catch {

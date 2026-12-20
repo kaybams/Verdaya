@@ -3,12 +3,15 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { go, Pill, Screen, Stat } from "@/components/shell";
 import { CROPS } from "@/lib/kb";
-import { naira, nairaShort, useLog, useSettings } from "@/lib/store";
+import { farmLine, naira, nairaShort, useLog, useSettings } from "@/lib/store";
 import { cachedForecast, type Forecast, getForecast, sprayRating, waterNeed, windowText } from "@/lib/weather";
 
 export function useForecast() {
   const [s] = useSettings();
-  const [f, setF] = useState<Forecast | null>(() => cachedForecast());
+  // Only show a saved forecast if it belongs to the farm location this farmer set.
+  const mine = (x: Forecast | null) => (x && s.lat != null && x.place === (s.place ?? "") ? x : null);
+  const [raw, setF] = useState<Forecast | null>(() => cachedForecast());
+  const f = mine(raw);
   const [err, setErr] = useState("");
   useEffect(() => {
     if (s.lat == null || s.lon == null) return;
@@ -36,7 +39,7 @@ export function Home() {
   const { f } = useForecast();
   const d0 = f?.days[0];
   const rating = d0 ? sprayRating(d0) : null;
-  const need = d0 ? waterNeed(d0, s.crop, s.stage) : null;
+  const need = d0 ? waterNeed(d0, s.crop || "other", s.stage) : null;
   const saved = log.reduce((a, x) => a + x.saved, 0);
   const ai = log.reduce((a, x) => a + x.ai, 0);
   const days = log.reduce((a, x) => a + x.days, 0);
@@ -50,7 +53,7 @@ export function Home() {
             {s.name ? `, ${s.name}` : ""}
           </h1>
           <p className="text-muted-foreground text-sm">
-            {s.farm} · {CROPS[s.crop]} · {s.ha} ha
+            {farmLine(s) || "Add your farm details in Settings"}
           </p>
         </div>
         <Button aria-label="Settings" variant="secondary" size="icon-xl" className="rounded-full" onClick={() => go("settings")}>
