@@ -42,8 +42,8 @@ export function Welcome() {
         </button>
       </div>
       <div className="relative mt-auto flex flex-col gap-4 px-5 pb-safe">
-        <Pill variant="default" className="w-fit bg-primary/15 text-primary">
-          AI crop doctor · works offline
+        <Pill variant="default" className="w-fit bg-black/55 text-primary backdrop-blur">
+          AI crop doctor · symptom check works offline
         </Pill>
         <h1 className="font-semibold text-[38px] leading-[1.08] tracking-tight">
           See what is hurting your crop, and fix it without extra spray.
