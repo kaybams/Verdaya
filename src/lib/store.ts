@@ -13,7 +13,7 @@ export interface Settings {
   stage: "ini" | "mid" | "end";
   /** Anthropic API key kept only on this device (prototype). */
   apiKey: string;
-  /** Optional URL of a FarmLens proxy that holds the key server-side. */
+  /** Optional URL of a Verdaya proxy that holds the key server-side. */
   proxyUrl: string;
   onboarded: boolean;
 }

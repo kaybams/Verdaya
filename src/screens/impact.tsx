@@ -28,9 +28,9 @@ export function Impact() {
   const max = Math.max(1, ...bars.map(([, v]) => v.conv));
 
   const share = async () => {
-    const text = `FarmLens season report\nMoney saved: ${naira(sum("saved"))}\nPesticide avoided: ${sum("ai").toFixed(2)} kg\nSpray days avoided: ${sum("days")}\nProblems solved without chemicals: ${noChem} of ${log.length}`;
+    const text = `Verdaya season report\nMoney saved: ${naira(sum("saved"))}\nPesticide avoided: ${sum("ai").toFixed(2)} kg\nSpray days avoided: ${sum("days")}\nProblems solved without chemicals: ${noChem} of ${log.length}`;
     try {
-      if (navigator.share) await navigator.share({ title: "FarmLens report", text });
+      if (navigator.share) await navigator.share({ title: "Verdaya report", text });
       else {
         await navigator.clipboard.writeText(text);
         toastManager.add({ title: "Report copied" });
@@ -74,7 +74,7 @@ export function Impact() {
             <h2 className="font-semibold">Spend per month</h2>
             <div className="flex items-center gap-3 text-muted-foreground text-xs">
               <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-soil" />Calendar</span>
-              <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-primary" />FarmLens</span>
+              <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-primary" />Verdaya</span>
             </div>
           </div>
           {bars.length === 0 ? (
@@ -219,7 +219,7 @@ export function Settings() {
         <section className="flex flex-col gap-4 rounded-3xl border bg-card p-4.5">
           <div className="flex items-center gap-2 font-semibold"><KeyRound className="size-5 text-primary" /> Photo AI</div>
           <Field>
-            <FieldLabel>FarmLens server URL</FieldLabel>
+            <FieldLabel>Verdaya server URL</FieldLabel>
             <Input size="lg" inputMode="url" placeholder="https://your-proxy.workers.dev" value={s.proxyUrl} onChange={(e) => set({ proxyUrl: e.target.value.trim() })} />
             <FieldDescription>Recommended. The server keeps the AI key safe and can be shared by a cooperative.</FieldDescription>
           </Field>
@@ -228,7 +228,7 @@ export function Settings() {
             <Input size="lg" type="password" autoComplete="off" placeholder="sk-ant-…" value={s.apiKey} onChange={(e) => set({ apiKey: e.target.value.trim() })} />
             <FieldDescription>Stored only on this phone, for testing.</FieldDescription>
           </Field>
-          <p className="flex items-center gap-2 text-muted-foreground text-xs"><Server className="size-4" />{import.meta.env.VITE_BUILTIN_AI === "1" ? "Leave both empty to use the built-in FarmLens server." : "Without either, use the offline symptom check."}</p>
+          <p className="flex items-center gap-2 text-muted-foreground text-xs"><Server className="size-4" />{import.meta.env.VITE_BUILTIN_AI === "1" ? "Leave both empty to use the built-in Verdaya server." : "Without either, use the offline symptom check."}</p>
         </section>
         <Button size="xl" variant="outline" className="h-12 rounded-full" onClick={() => { set({ onboarded: false }); go("welcome"); }}>
           Run setup again

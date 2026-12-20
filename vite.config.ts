@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg"],
       manifest: {
-        name: "FarmLens",
-        short_name: "FarmLens",
+        name: "Verdaya",
+        short_name: "Verdaya",
         description: "Scan a sick leaf, get a low-chemical treatment plan and see what it saves.",
         theme_color: "#0B1510",
         background_color: "#0B1510",
@@ -24,7 +24,7 @@ export default defineConfig({
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png" },
-          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
       workbox: { globPatterns: ["**/*.{js,css,html,svg,png,jpg,woff2}"] },

@@ -1,4 +1,4 @@
-// FarmLens knowledge base: pests and diseases of Nigerian smallholder crops with
+// Verdaya knowledge base: pests and diseases of Nigerian smallholder crops with
 // integrated pest management (IPM) steps. Sources: FAO fall armyworm IPM guide,
 // IITA cassava pest work, CABI Plantwise factsheets. Prices are Dec 2026 NGN
 // estimates per hectare including labour; users can edit them in the app.

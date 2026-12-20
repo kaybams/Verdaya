@@ -1,4 +1,4 @@
-name = "farmlens"
+name = "verdaya"
 main = "server/worker.js"
 compatibility_date = "2026-12-01"
 

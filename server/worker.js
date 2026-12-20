@@ -1,4 +1,4 @@
-// FarmLens Worker: serves the app (static assets in dist/) and the AI endpoint /api/diagnose.
+// Verdaya Worker: serves the app (static assets in dist/) and the AI endpoint /api/diagnose.
 // AI engine: Claude when the secret ANTHROPIC_API_KEY is set; otherwise the free Cloudflare
 // Workers AI vision model (binding AI, 10,000 free Neurons a day, roughly 100 scans).
 //

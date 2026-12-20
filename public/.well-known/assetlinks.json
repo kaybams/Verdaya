@@ -3,7 +3,7 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.github.kaybams.farmlens",
+      "package_name": "io.github.kaybams.verdaya",
       "sha256_cert_fingerprints": [
         "1D:1A:C3:6C:8B:10:4F:8B:C5:6A:3E:F6:71:45:8A:77:28:AE:86:0B:37:03:2A:68:C1:CB:D9:E6:9E:BF:C1:0D"
       ]

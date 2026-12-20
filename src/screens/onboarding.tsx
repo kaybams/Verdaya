@@ -1,4 +1,4 @@
-import { Globe, Leaf, LocateFixed, Search } from "lucide-react";
+import { Globe, LocateFixed, Search } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -14,10 +14,15 @@ export const LANGS = ["English", "Nigerian Pidgin", "Yoruba", "Hausa", "Igbo", "
 export function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <span className="grid size-8 place-items-center rounded-[10px] bg-primary text-primary-foreground">
-        <Leaf className="size-[18px]" />
-      </span>
-      <span className="font-semibold text-lg">FarmLens</span>
+      <svg viewBox="0 0 512 512" className="size-8" aria-hidden="true">
+        <rect width="512" height="512" rx="116" fill="#D4F25C" />
+        <g fill="#0B2A1A">
+          <path d="M246 408 C 170 372 112 290 118 118 C 200 150 252 250 246 408 Z" />
+          <path d="M266 408 C 342 372 400 290 394 118 C 312 150 260 250 266 408 Z" />
+          <path d="M256 96 C 261 140 272 151 316 156 C 272 161 261 172 256 216 C 251 172 240 161 196 156 C 240 151 251 140 256 96 Z" />
+        </g>
+      </svg>
+      <span className="font-semibold text-lg">Verdaya</span>
     </div>
   );
 }
@@ -49,7 +54,7 @@ export function Welcome() {
           See what is hurting your crop, and fix it without extra spray.
         </h1>
         <p className="text-muted-foreground">
-          Snap one leaf. FarmLens names the pest or disease, starts with the cheapest safe fix, and
+          Snap one leaf. Verdaya names the pest or disease, starts with the cheapest safe fix, and
           shows the naira you save.
         </p>
         <div className="mt-4 flex flex-col gap-1.5 pb-4">

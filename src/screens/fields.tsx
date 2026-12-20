@@ -95,7 +95,7 @@ export function Fields() {
         ) : !f ? (
           <section className="flex flex-col items-start gap-3 rounded-3xl border bg-card p-4.5">
             <p className="font-semibold">You are offline</p>
-            <p className="text-muted-foreground text-sm">Spray and water advice needs one download of the 5-day forecast. Connect to mobile data or Wi-Fi once, and FarmLens keeps it for offline use.</p>
+            <p className="text-muted-foreground text-sm">Spray and water advice needs one download of the 5-day forecast. Connect to mobile data or Wi-Fi once, and Verdaya keeps it for offline use.</p>
             <Button variant="secondary" onClick={refresh} loading={busy}>
               <RefreshCw /> Try again
             </Button>

@@ -45,7 +45,7 @@ export function planFor(d: Diagnosis): Plan {
       .map((x) => ({ type: x.type as StepType, action: x.action, cost: Math.max(0, x.cost || 0), alt: false }))
       .concat({
         type: "cultural",
-        action: "This problem is not in the FarmLens library yet. Show the photo to an extension agent or your ADP office before buying any pesticide.",
+        action: "This problem is not in the Verdaya library yet. Show the photo to an extension agent or your ADP office before buying any pesticide.",
         cost: 0,
         alt: false,
       }),

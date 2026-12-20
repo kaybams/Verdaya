@@ -128,7 +128,7 @@ export function Diagnosis() {
         ) : (
           <Alert variant="info">
             <Info />
-            <AlertTitle>Not in FarmLens's own guide</AlertTitle>
+            <AlertTitle>Not in Verdaya's own guide</AlertTitle>
             <AlertDescription>These steps were written by the AI. Check them with your extension officer.</AlertDescription>
           </Alert>
         )}
@@ -187,12 +187,12 @@ export function Plan() {
 
   const share = async () => {
     const text =
-      `FarmLens plan: ${d.name} on ${CROPS[d.crop]} (${area} ha)\n` +
+      `Verdaya plan: ${d.name} on ${CROPS[d.crop]} (${area} ha)\n` +
       plan.steps.map((x, i) => `${i + 1}. [${x.type}] ${x.action}`).join("\n") +
       (plan.chem ? `\nLast resort: ${plan.chem.action}` : "") +
       `\nSaves about ${naira(c.saved)} and ${c.aiSaved.toFixed(2)} kg of pesticide versus calendar spraying.`;
     try {
-      if (navigator.share) await navigator.share({ title: "FarmLens plan", text });
+      if (navigator.share) await navigator.share({ title: "Verdaya plan", text });
       else {
         await navigator.clipboard.writeText(text);
         toastManager.add({ title: "Plan copied" });

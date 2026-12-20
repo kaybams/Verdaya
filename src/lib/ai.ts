@@ -33,12 +33,12 @@ Reply with JSON only, no prose, with keys:
 "plan":[only if kb_id is null: up to 5 objects {"type":"cultural"|"biological"|"botanical"|"chemical","action":string,"cost_ngn_per_ha":number}, cheapest and least toxic first, chemical last]}`;
 }
 
-/** Built-in AI server when the app is hosted on the FarmLens Cloudflare Worker (set at build time). */
+/** Built-in AI server when the app is hosted on the Verdaya Cloudflare Worker (set at build time). */
 const BUILTIN = import.meta.env.VITE_BUILTIN_AI === "1" ? "./api/diagnose" : "";
 export const aiEndpoint = (s: Settings) => s.proxyUrl || BUILTIN;
 export const hasAI = (s: Settings) => !!(aiEndpoint(s) || s.apiKey);
 
-/** Minimum AI confidence before FarmLens gives a plan. */
+/** Minimum AI confidence before Verdaya gives a plan. */
 export const MIN_CONFIDENCE = 0.45;
 
 export class DiagnoseError extends Error {
@@ -102,7 +102,7 @@ export async function diagnosePhoto(
   if (r.unclear) throw new DiagnoseError("unclear", "The photo was hard to read.");
   const kbId = r.kb_id && KB.some((k) => k.id === r.kb_id) ? String(r.kb_id) : null;
   // Below this confidence the app does not advise: it asks for a retake or the symptom check.
-  if (!r.healthy && Number(r.confidence) < MIN_CONFIDENCE) throw new DiagnoseError("unclear", "FarmLens is not sure what this is.");
+  if (!r.healthy && Number(r.confidence) < MIN_CONFIDENCE) throw new DiagnoseError("unclear", "Verdaya is not sure what this is.");
   return {
     source: "photo",
     crop,

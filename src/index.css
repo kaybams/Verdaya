@@ -3,8 +3,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* FarmLens theme on top of coss ui tokens (dark field green + lime). Mirrors the
-   "coss ui · FarmLens" variables in the Figma file. */
+/* Verdaya theme on top of coss ui tokens (dark field green + lime). Mirrors the
+   "coss ui · Verdaya" variables in the Figma file. */
 :root {
   --radius: 0.75rem;
   --background: #0b1510;

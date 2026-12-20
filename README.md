@@ -1,4 +1,4 @@
-# FarmLens
+# Verdaya
 
 Phone app for smallholder farmers: photograph a sick leaf, get the problem and a costed,
 low-chemical (IPM) plan timed to local weather. Installable, works offline.

@@ -25,7 +25,7 @@ function CropDrawer({ open, onOpenChange, value, onPick }: { open: boolean; onOp
       <DrawerPopup>
         <DrawerHeader>
           <DrawerTitle>Which crop is this?</DrawerTitle>
-          <DrawerDescription>FarmLens checks the pests and diseases of this crop first.</DrawerDescription>
+          <DrawerDescription>Verdaya checks the pests and diseases of this crop first.</DrawerDescription>
         </DrawerHeader>
         <DrawerPanel>
           <div className="grid grid-cols-2 gap-2 pb-4">
@@ -238,7 +238,7 @@ export function Scan() {
           <DrawerHeader>
             <DrawerTitle>Photo AI is not set up yet</DrawerTitle>
             <DrawerDescription>
-              Photo diagnosis needs the FarmLens server or an AI key in Settings. You can keep going with the symptom check.
+              Photo diagnosis needs the Verdaya server or an AI key in Settings. You can keep going with the symptom check.
             </DrawerDescription>
           </DrawerHeader>
           <DrawerPanel>
