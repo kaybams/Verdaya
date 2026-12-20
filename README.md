@@ -11,7 +11,7 @@ low-chemical (IPM) plan timed to local weather. Installable, works offline.
 ## Deploy (one Cloudflare Worker serves the app and the AI endpoint)
 Cloudflare dashboard > Workers & Pages > Create > Import a repository > this repo.
 Deploy command: `npx wrangler deploy` (it runs `npm run build:cf` first).
-Then Settings > Variables and Secrets > add secret `ANTHROPIC_API_KEY`.
+Photo scans work straight away with Cloudflare's free Workers AI vision model (Llama 4 Scout, about 100 scans a day on the free allowance). For better accuracy, add the secret `ANTHROPIC_API_KEY` under Settings > Variables and Secrets and the server switches to Claude.
 
 Limits: 10 scans a minute per IP (rate-limit binding); add a KV namespace bound as `SCANS`
 for the 30-a-day limit. Set a monthly spend limit in the Anthropic console too.
