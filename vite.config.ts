@@ -30,6 +30,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,jpg,woff2}"],
+        globIgnores: ["about/**"],
+        navigateFallbackDenylist: [/^\/about/],
         cacheId: "verdaya-v2",
         cleanupOutdatedCaches: true,
         skipWaiting: true,
