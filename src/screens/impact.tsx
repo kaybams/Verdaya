@@ -236,7 +236,8 @@ export function Settings() {
         <p className="px-2 text-center text-muted-foreground text-xs leading-relaxed">
           Photos: maize field by Emma Oruk, armyworm damage by Wee Hong, both{" "}
           <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>{" "}
-          via Wikimedia Commons. Forecast by Open-Meteo.
+          via Wikimedia Commons. Forecast by Open-Meteo.{" "}
+          <a className="underline" href="./privacy.html" target="_blank" rel="noreferrer">Privacy policy</a>
         </p>
       </div>
     </Screen>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmLens privacy policy</title>
+<style>
+  body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 20px 64px;color:#e8efe9;background:#0b1510}
+  h1{font-size:28px;line-height:1.2;margin:8px 0 4px} h2{font-size:19px;margin:28px 0 6px}
+  p,li{color:#c9d6cc} a{color:#d4f25a} .muted{color:#8fa394;font-size:14px}
+  ul{padding-left:20px}
+</style>
+</head>
+<body>
+<h1>FarmLens privacy policy</h1>
+<p class="muted">Last updated 20 December 2026</p>
+
+<p>FarmLens helps farmers identify crop pests and diseases and gives a low-chemical treatment plan. We collect as little as possible. There are no accounts, no ads, no analytics and no tracking, and we never sell data.</p>
+
+<h2>What stays on your phone</h2>
+<p>Your name, farm name, main crop, field size, farm location, language, local prices, your farm log of scans and plans, and the last weather forecast are saved only in the app's storage on your phone. We cannot see them. Clearing the log in the app, clearing the app's data, or uninstalling the app deletes them.</p>
+
+<h2>What leaves your phone, and why</h2>
+<ul>
+  <li><strong>Leaf photos you choose to diagnose.</strong> The photo (resized to at most 1024 pixels), the crop name and any note you type are sent over an encrypted connection to the FarmLens server, which passes them to an AI vision service (Cloudflare Workers AI, or Anthropic's Claude if the operator has enabled it) to produce the diagnosis. FarmLens does not store the photo or the answer on any server. If you prefer, the symptom check works without sending a photo.</li>
+  <li><strong>Approximate farm location.</strong> To give spray and watering advice, the app sends your farm's coordinates rounded to about 1 km to <a href="https://open-meteo.com/en/terms">Open-Meteo</a>, a free weather service. If you search for a town, the town name is sent to Open-Meteo's place search. Your name and farm details are never sent.</li>
+  <li><strong>Technical data.</strong> Like any website or app, our hosting provider Cloudflare sees your IP address when the app connects. We use it only to limit how many scans one device can make per minute, and we do not keep it.</li>
+  <li><strong>Your own AI key (optional, for testers).</strong> If you type your own Anthropic API key in Settings, photos are sent from your phone directly to Anthropic under that key, and the key stays on your phone.</li>
+</ul>
+
+<h2>Sharing</h2>
+<p>The app only shares a plan or report when you tap Share, and only with the app or person you choose.</p>
+
+<h2>Permissions</h2>
+<p>Camera, to photograph a leaf. Location, only when you tap "Use my location" during setup. You can say no to both and still use the app.</p>
+
+<h2>Advice, not a guarantee</h2>
+<p>Diagnoses come from AI and can be wrong. Treatment plans start with non-chemical steps. FarmLens never gives pesticide doses: always follow the product label, use only NAFDAC-registered products, and ask an extension agent when unsure.</p>
+
+<h2>Children</h2>
+<p>FarmLens is made for adult farmers and is not directed at children under 13.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, we will update this page and the date above. For questions or deletion requests, write to the contact email shown on FarmLens's Google Play listing.</p>
+</body>
+</html>
