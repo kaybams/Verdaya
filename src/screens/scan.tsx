@@ -156,7 +156,7 @@ export function Scan() {
           <div className="absolute inset-0 grid place-items-center p-8 text-center text-muted-foreground">{camErr}</div>
         )}
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-safe">
-          <Button aria-label="Close" size="icon-xl" variant="secondary" className="rounded-full bg-background/60 backdrop-blur" onClick={() => go("home")}>
+          <Button aria-label="Close" size="icon-xl" variant="secondary" className="rounded-full bg-background/80 backdrop-blur" onClick={() => go("home")}>
             <X />
           </Button>
           <button
@@ -166,7 +166,7 @@ export function Scan() {
           >
             {CROPS[s.crop]} <ChevronDown className="size-4" />
           </button>
-          <Button aria-label="Flash" size="icon-xl" variant="secondary" className="rounded-full bg-background/60 backdrop-blur" onClick={toggleTorch} disabled={!!shot}>
+          <Button aria-label="Flash" size="icon-xl" variant="secondary" className="rounded-full bg-background/80 backdrop-blur" onClick={toggleTorch} disabled={!!shot}>
             {torch ? <Zap /> : <ZapOff />}
           </Button>
         </div>
@@ -177,7 +177,7 @@ export function Scan() {
                 <span key={c} className={cn("absolute size-10 border-primary", c)} />
               ))}
             </div>
-            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-background/70 px-3.5 py-2.5 font-medium text-[13px] backdrop-blur">
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-background/85 px-3.5 py-2.5 font-medium text-[13px] backdrop-blur">
               Fill the frame with one sick leaf, in daylight
             </div>
           </>

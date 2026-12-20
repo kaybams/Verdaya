@@ -83,14 +83,14 @@ export function Diagnosis() {
           <div className="absolute inset-0 bg-[url(./img/field.jpg)] bg-cover" />
         )}
         <div className="absolute inset-x-0 top-0 flex justify-between px-5 pt-safe">
-          <Button aria-label="Back" size="icon-xl" variant="secondary" className="rounded-full bg-background/60 backdrop-blur" onClick={() => go("scan")}>
+          <Button aria-label="Back" size="icon-xl" variant="secondary" className="rounded-full bg-background/80 backdrop-blur" onClick={() => go("scan")}>
             <ChevronLeft />
           </Button>
           <Button
             aria-label="Read aloud"
             size="icon-xl"
             variant="secondary"
-            className="rounded-full bg-background/60 backdrop-blur"
+            className="rounded-full bg-background/80 backdrop-blur"
             onClick={() => speak(`${d.name}. ${explanation}`, s.lang) || toastManager.add({ title: "Read aloud is not available on this phone" })}
           >
             <Volume2 />

@@ -68,12 +68,12 @@ export function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/95" />
           {f && d0 ? (
             <>
-              <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full bg-background/55 px-3 py-2 font-medium text-[13px] backdrop-blur">
+              <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full bg-background/80 px-3 py-2 font-medium text-[13px] backdrop-blur">
                 <Sun className="size-[18px] text-warning" />
                 {Math.round(f.now.temp)}° · Wind {Math.round(f.now.wind)} km/h · Rain {d0.pr}%
               </div>
               <div className="absolute bottom-4 left-4 flex flex-col gap-1.5">
-                <Pill variant={rating === "good" ? "success" : rating === "caution" ? "warning" : "error"} className="w-fit bg-background/70">
+                <Pill variant={rating === "good" ? "success" : rating === "caution" ? "warning" : "error"} className="w-fit bg-background/85">
                   {rating === "good" ? (windowText(d0) ? `Spray today ${windowText(d0)}` : "Good spray day") : rating === "caution" ? (windowText(d0) ? `Short spray window ${windowText(d0)}` : "Spray with care today") : "Do not spray today"}
                 </Pill>
                 <span className="font-semibold text-[17px]">Water need today: {need!.toFixed(1)} mm</span>

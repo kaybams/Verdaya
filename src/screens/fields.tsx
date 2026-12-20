@@ -65,7 +65,7 @@ export function Fields() {
           </p>
         </div>
         {f && (
-          <Button aria-label="Refresh forecast" size="icon-xl" variant="secondary" className="absolute top-[max(env(safe-area-inset-top),12px)] right-5 rounded-full bg-background/60 backdrop-blur" onClick={refresh} loading={busy}>
+          <Button aria-label="Refresh forecast" size="icon-xl" variant="secondary" className="absolute top-[max(env(safe-area-inset-top),12px)] right-5 rounded-full bg-background/80 backdrop-blur" onClick={refresh} loading={busy}>
             <RefreshCw />
           </Button>
         )}

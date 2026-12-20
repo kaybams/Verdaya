@@ -36,13 +36,13 @@ export function Welcome() {
           type="button"
           onClick={() => set({ lang: LANGS[(i + 1) % LANGS.length] })}
           aria-label={`Explain results in ${s.lang}. Tap to change.`}
-          className="flex min-h-11 items-center gap-1.5 rounded-full bg-black/45 px-3.5 font-medium text-sm text-white backdrop-blur"
+          className="flex min-h-11 items-center gap-1.5 rounded-full bg-black/60 px-3.5 font-medium text-sm text-white backdrop-blur"
         >
           <Globe className="size-4" /> Results in {s.lang}
         </button>
       </div>
       <div className="relative mt-auto flex flex-col gap-4 px-5 pb-safe">
-        <Pill variant="default" className="w-fit bg-black/55 text-primary backdrop-blur">
+        <Pill variant="default" className="w-fit bg-black/65 text-primary backdrop-blur">
           AI crop doctor · symptom check works offline
         </Pill>
         <h1 className="font-semibold text-[38px] leading-[1.08] tracking-tight">
