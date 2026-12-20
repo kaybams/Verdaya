@@ -29,14 +29,16 @@ export function Welcome() {
     <div className="relative mx-auto flex min-h-dvh max-w-md flex-col overflow-hidden">
       <img src="./img/field.jpg" alt="" className="absolute inset-0 size-full object-cover" />
       <div className="scrim-b absolute inset-0" />
+      <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/55 to-transparent" />
       <div className="relative flex items-center justify-between px-5 pt-safe">
         <Logo />
         <button
           type="button"
           onClick={() => set({ lang: LANGS[(i + 1) % LANGS.length] })}
-          className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-3.5 font-medium text-sm backdrop-blur"
+          aria-label={`Explain results in ${s.lang}. Tap to change.`}
+          className="flex min-h-11 items-center gap-1.5 rounded-full bg-black/45 px-3.5 font-medium text-sm text-white backdrop-blur"
         >
-          <Globe className="size-4" /> {s.lang}
+          <Globe className="size-4" /> Results in {s.lang}
         </button>
       </div>
       <div className="relative mt-auto flex flex-col gap-4 px-5 pb-safe">

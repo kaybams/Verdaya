@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { go, Pill, Screen, Stat } from "@/components/shell";
 import { CROPS } from "@/lib/kb";
 import { naira, nairaShort, useLog, useSettings } from "@/lib/store";
-import { cachedForecast, type Forecast, getForecast, sprayRating, waterNeed } from "@/lib/weather";
+import { cachedForecast, type Forecast, getForecast, sprayRating, waterNeed, windowText } from "@/lib/weather";
 
 export function useForecast() {
   const [s] = useSettings();
@@ -74,7 +74,7 @@ export function Home() {
               </div>
               <div className="absolute bottom-4 left-4 flex flex-col gap-1.5">
                 <Pill variant={rating === "good" ? "success" : rating === "caution" ? "warning" : "error"} className="w-fit bg-background/70">
-                  {rating === "good" ? "Good spray day" : rating === "caution" ? "Spray with care today" : "Do not spray today"}
+                  {rating === "good" ? (windowText(d0) ? `Spray today ${windowText(d0)}` : "Good spray day") : rating === "caution" ? (windowText(d0) ? `Short spray window ${windowText(d0)}` : "Spray with care today") : "Do not spray today"}
                 </Pill>
                 <span className="font-semibold text-[17px]">Water need today: {need!.toFixed(1)} mm</span>
                 <span className="text-muted-foreground text-[13px]">

@@ -10,7 +10,7 @@ import { Pill, Screen } from "@/components/shell";
 import { CROPS } from "@/lib/kb";
 import { useSettings } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { getForecast, searchPlace, sprayRating, waterNeed, weekday } from "@/lib/weather";
+import { getForecast, searchPlace, sprayRating, waterNeed, weekday, windowText } from "@/lib/weather";
 import { useForecast } from "./home";
 
 const DOT = { good: "bg-success", caution: "bg-warning", no: "bg-destructive" };
@@ -107,7 +107,7 @@ export function Fields() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="font-semibold">Spray window</p>
-                  <p className="text-muted-foreground text-xs">Rain under 40%, wind 3 to 15 km/h, under 32°C</p>
+                  <p className="text-muted-foreground text-xs">Hours with rain chance under 40%, wind 3 to 15 km/h, under 32°C</p>
                 </div>
                 <span className="font-semibold text-[34px] leading-none">{Math.round(f.now.temp)}°</span>
               </div>
@@ -132,7 +132,7 @@ export function Fields() {
               {d && r && (
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <Pill variant={r === "good" ? "success" : r === "caution" ? "warning" : "error"}>
-                    {r === "good" ? "Good to spray" : r === "caution" ? "Spray with care" : "Do not spray"}
+                    {r === "good" ? `Spray ${windowText(d)}` : r === "caution" ? `Short window: ${windowText(d) ?? "check wind"}` : "Do not spray"}
                   </Pill>
                   <span className="text-muted-foreground">
                     Rain {d.pr}% · {d.rain.toFixed(1)} mm · wind {Math.round(d.wind)} km/h

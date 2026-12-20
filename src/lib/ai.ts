@@ -113,7 +113,14 @@ export async function diagnosePhoto(
     confidence: Math.max(0, Math.min(1, Number(r.confidence) || 0.5)),
     severity: ["low", "medium", "high"].includes(r.severity) ? r.severity : "medium",
     signs: Array.isArray(r.signs_seen) ? r.signs_seen.slice(0, 4).map(String) : [],
-    alternatives: Array.isArray(r.alternatives) ? r.alternatives.slice(0, 2).map(String) : [],
+    alternatives: Array.isArray(r.alternatives)
+      ? r.alternatives
+          .slice(0, 2)
+          .map(String)
+          // Models sometimes answer with knowledge-base ids; show the farmer the name.
+          .map((a: string) => KB.find((k) => k.id === a)?.name ?? a)
+          .filter((a: string) => a.toLowerCase() !== String(r.name ?? "").toLowerCase())
+      : [],
     explanation: String(r.explanation ?? ""),
     photo: photoUrl,
     aiPlan: Array.isArray(r.plan)

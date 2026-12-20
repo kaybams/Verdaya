@@ -56,7 +56,7 @@ export function Diagnosis() {
   const conf = Math.round(d.confidence * 100);
   const explanation =
     d.explanation ||
-    (k ? `This looks like ${k.name.toLowerCase()} on your ${CROPS[d.crop].toLowerCase()}. ${k.thr}` : "");
+    (k ? `The signs you ticked match ${k.name.toLowerCase()} on ${CROPS[d.crop].toLowerCase()}. Check a few more plants before you act.` : "");
 
   if (d.healthy)
     return (
